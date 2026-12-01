@@ -24,10 +24,11 @@ export async function getAuthToken(): Promise<string | undefined> {
 
 export async function setAuthToken(accessToken: string, expiresAt: string): Promise<void> {
   const expires = new Date(expiresAt)
+  const hasUsableExpiry = !Number.isNaN(expires.getTime()) && expires.getTime() > Date.now()
   const store = await cookies()
   store.set(COOKIE.token, accessToken, {
     ...baseCookieOptions,
-    ...(Number.isNaN(expires.getTime()) ? { maxAge: THIRTY_DAYS_SECONDS } : { expires }),
+    ...(hasUsableExpiry ? { expires } : { maxAge: THIRTY_DAYS_SECONDS }),
   })
 }
 

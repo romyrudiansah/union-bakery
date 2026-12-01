@@ -2,7 +2,7 @@
 
 Cake e-commerce website built for the **Antikode Frontend Developer Test**. Users browse cakes, manage a shopping cart (with cake wording and greeting card messages), enter delivery details, and check out after logging in.
 
-> Status: **Milestone 2 — catalog.** Home, Shop and Product Detail pages are live against the API; cart, auth and checkout come next. See [Project Progress](#project-progress--milestones).
+> Status: **Milestone 3 — cart, auth & checkout.** The full shopping flow works against the API: catalog, cart drawer, delivery details, login/register and checkout with automatic resume after login. Figma fidelity polish comes next. See [Project Progress](#project-progress--milestones).
 
 ## Project Overview
 
@@ -13,15 +13,15 @@ Cake e-commerce website built for the **Antikode Frontend Developer Test**. User
 
 ## Key Features
 
-| Feature          | Description                                                  | Status  |
-| ---------------- | ------------------------------------------------------------ | ------- |
-| Home page        | Hardcoded content plus 4 products from the API               | Done    |
-| Shop page        | Product listing                                              | Done    |
-| Product detail   | Variant selection; Add to Cart disabled when out of stock    | Done    |
-| Shopping cart    | Add, remove, update quantity, cake wording, greeting message | Planned |
-| Delivery details | Delivery date, time, phone number                            | Planned |
-| Checkout         | Success toast, no dedicated checkout page                    | Planned |
-| Authentication   | Register, login; checkout resumes automatically after login  | Planned |
+| Feature          | Description                                                  | Status |
+| ---------------- | ------------------------------------------------------------ | ------ |
+| Home page        | Hardcoded content plus 4 products from the API               | Done   |
+| Shop page        | Product listing                                              | Done   |
+| Product detail   | Variant selection; Add to Cart disabled when out of stock    | Done   |
+| Shopping cart    | Add, remove, update quantity, cake wording, greeting message | Done   |
+| Delivery details | Delivery date, time, phone number                            | Done   |
+| Checkout         | Success toast, no dedicated checkout page                    | Done   |
+| Authentication   | Register, login; checkout resumes automatically after login  | Done   |
 
 ## Technology Stack
 
@@ -44,7 +44,10 @@ Cake e-commerce website built for the **Antikode Frontend Developer Test**. User
 - **Session in httpOnly cookies.** `src/lib/session.ts` stores the access token (`ub_token`), the cart ID (`ub_cart`) and a pending-checkout payload (`ub_pending_checkout`), so none of them are readable from client JavaScript.
 - **Typed API layer.** `apiFetch` unwraps the `{ success, data }` envelope, applies a timeout, and throws a typed `ApiError` (rate limit, invalid input, invalid credentials, not authenticated, network) that the UI maps to friendly messages.
 - **Caching.** Public product data is cached with `"use cache"` + `cacheLife("hours")` + `cacheTag("products")`; per-user data (cart, customer) stays dynamic and renders inside `<Suspense>`. Home and Shop are prerendered; four product pages are prerendered at build time and the rest are rendered on first visit and then cached (ISR).
-- **Rate limits.** The API allows only a few requests per second. GET reads retry up to twice after a `429` (honouring `Retry-After`, capped at 5 s); mutations never retry automatically.
+- **Rate limits.** The API allows only a few requests per second. GET reads retry up to four times after a `429` (honouring `Retry-After`, capped at 5 s); mutations never retry automatically. Cart quantity changes are debounced (600 ms) to stay under the update limit.
+- **Cart.** Server Actions in `src/actions/cart.ts` create the cart on the first add (linked to the customer when logged in), add/update/remove lines and call `refresh()` so the header count and the drawer re-render from the server. Cake wording and greeting card are stored as the `Cake Wording` / `Greetings` line attributes. The cart drawer (`src/components/cart/`) switches between the cart, line editor and delivery views.
+- **Checkout & login resume.** `checkoutAction` validates the delivery details. Guests get their details saved in the httpOnly `ub_pending_checkout` cookie (30 minutes) and are redirected to `/login?next=checkout`. After a successful login or registration, `finishSignIn` links the cart to the customer and completes the pending checkout in the same Server Action, then the UI shows the success toast. If the resumed checkout fails, the drawer reopens on the delivery view with an error toast.
+- **Account.** `/account` shows the customer from `GET /customer` and offers logout; guests are redirected to `/login`.
 - **Domain mapping.** `src/lib/catalog.ts` maps API DTOs to UI models (`Product`, `ProductDetailView`), so components never depend on the raw Shopify shape.
 - **Design tokens.** Figma colors (army green `#3F4B1F`, raisin black `#211D1F`, philippine brown `#661419`) and fonts are defined as Tailwind theme tokens in `src/app/globals.css`.
 
@@ -52,16 +55,23 @@ Cake e-commerce website built for the **Antikode Frontend Developer Test**. User
 
 ```text
 src/
+  actions/             # Server Actions: cart, checkout, auth
   app/                 # routes, root layout, global styles
   components/
+    auth/              # login/register forms, logout button, auth notices
+    cart/              # cart drawer, line item/editor, delivery form, header cart button
     catalog/           # product card/grid, price, PDP form, variant picker, skeletons
     common/            # empty/error state primitives
     home/              # home page sections
     layout/            # header, mobile nav, footer, logo
     ui/                # shadcn/ui primitives
   lib/
-    api/               # server-only API client, product reads, DTO types, error mapping
-    catalog.ts         # DTO -> UI model mapping
+    api/               # server-only API client, product/cart/auth endpoints, DTO types, errors
+    catalog.ts         # product DTO -> UI model mapping
+    cart.ts            # cart DTO -> UI model mapping
+    cart-session.ts    # per-request cached current cart
+    checkout.ts        # checkout completion and pending-checkout handling
+    delivery.ts        # delivery time slots and date rules (Asia/Jakarta)
     validation.ts      # zod schemas shared by forms and Server Actions
     session.ts         # httpOnly cookie helpers
     format.ts          # price formatting
@@ -111,6 +121,11 @@ pnpm dev                     # http://localhost:3000
 - **Badges.** "Best seller" / "Seasonal" badges in the design are not provided by the API and are therefore not shown.
 - **Out of stock.** A variant is out of stock when `availableForSale` is `false`; it stays selectable (to show it is sold out) but Add to Cart is disabled.
 - **Unknown product URLs** render the not-found UI; because the product page streams inside a Suspense boundary, the HTTP status is 200 rather than 404.
+- **Delivery slots.** The API accepts free-form delivery time; the UI offers four slots (09.00–21.00, 3-hour windows) and dates from today up to 60 days ahead in the Asia/Jakarta timezone.
+- **Phone number.** Validated as an Indonesian mobile number (`08…`, `628…` or `+628…`, spaces and dashes ignored).
+- **Delivery fee** is not provided by the API, so only the subtotal is shown.
+- **Expired cart.** If the stored cart can no longer be updated, the next Add to Cart starts a new cart.
+- **Cart, delivery and login frames** could not be captured from Figma during this milestone (plan limits); they follow the established design tokens and will be compared against Figma in the UI fidelity milestone.
 - **FAQ, Terms and Privacy** have no designs or content in the brief; their links point to anchors only.
 
 ## Development Workflow
@@ -127,7 +142,7 @@ pnpm dev                     # http://localhost:3000
 | M0 — Repository & tooling setup           | `feature/assessment-setup`        | Completed   |
 | M1 — Architecture & foundation            | `feature/assessment-architecture` | Completed   |
 | M2 — Catalog (home, shop, product detail) | `feature/assessment-catalog`      | Completed   |
-| M3 — Cart, auth, delivery & checkout      | `feature/assessment-cart-auth`    | Not started |
+| M3 — Cart, auth, delivery & checkout      | `feature/assessment-cart-auth`    | Completed   |
 | M4 — UI fidelity & responsive             | `feature/assessment-ui`           | Not started |
 | M5 — Testing & QA                         | `feature/assessment-testing`      | Not started |
 | M6 — Deployment                           | `feature/assessment-deployment`   | Not started |
