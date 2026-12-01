@@ -3,6 +3,30 @@
 All notable changes to this project are documented here.
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); entries are grouped by milestone.
 
+## [Milestone 2] - 2026-12-01
+
+Branch: `feature/assessment-catalog`
+
+### Added
+
+- Home page: hero, "Our signature cakes" with the first 4 products from the API (scrollable carousel on mobile, 4-column grid on desktop), "Union made is well made" and "Group order" sections.
+- Shop page listing all products in a 2/4-column grid with the "prices in thousands" note.
+- Product detail page (`/shop/[handle]`): breadcrumb, image gallery, size picker with sold-out state, cake wording (max 50) and greeting card (max 100) fields, terms & conditions, and a sticky quantity + Add to Cart bar.
+- Add to Cart is disabled (labelled "Sold out") when the selected variant has `availableForSale: false`.
+- Cached product reads (`getProducts`, `getProductByHandle`) with `"use cache"`, `cacheLife` and `cacheTag`; product metadata and Open Graph image.
+- Skeletons (`loading.tsx`, Suspense fallbacks), empty states, a route error boundary with retry, and a branded not-found page.
+- `addToCartSchema` (zod) shared by the PDP form and the upcoming cart Server Action.
+- Tests for DTO mapping, validation, retry behaviour, price formatting and the PDP form (sold-out state, price per size, submit payload, axe).
+
+### Changed
+
+- `apiFetch` retries GET requests up to twice after a `429`, so builds and cache misses survive the API's per-second rate limits.
+- Only four product pages are prerendered at build time; the rest render on demand and are cached.
+
+### Documentation
+
+- README: architecture notes on caching, rate limits and domain mapping, updated folder structure, and an Assumptions & Known Limitations section.
+
 ## [Milestone 1] - 2026-12-01
 
 Branch: `feature/assessment-architecture`

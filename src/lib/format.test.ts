@@ -1,6 +1,20 @@
 import { describe, expect, it } from "vitest"
 
-import { formatPrice } from "./format"
+import { formatPrice, formatPriceInThousands } from "./format"
+
+describe("formatPriceInThousands", () => {
+  it("drops three zeros like the catalog design", () => {
+    expect(formatPriceInThousands("850000.0")).toBe("850")
+  })
+
+  it("groups values of a million or more", () => {
+    expect(formatPriceInThousands(1250000)).toBe("1.250")
+  })
+
+  it("returns an empty string for invalid amounts", () => {
+    expect(formatPriceInThousands("")).toBe("")
+  })
+})
 
 describe("formatPrice", () => {
   it("formats IDR strings without decimals", () => {
