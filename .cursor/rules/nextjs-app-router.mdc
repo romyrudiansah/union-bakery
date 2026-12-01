@@ -19,15 +19,18 @@ alwaysApply: false
 ## Data fetching
 
 - Read data in Server Components through `src/lib/api/*`. Do not fetch the upstream API from the browser.
-- Product reads use `next: { revalidate }` caching; per-user data (cart, customer) uses `cache: "no-store"`.
-- `params` and `searchParams` are Promises in Next 15+: `const { handle } = await params`.
+- The app runs with **Cache Components** (`cacheComponents: true`, Next 16). Read `node_modules/next/dist/docs/` before relying on older caching APIs.
+- Public product reads are cached with the `"use cache"` directive plus `cacheLife(...)` and `cacheTag(...)`; do not use `next: { revalidate }` or `export const revalidate`.
+- Per-user data (cart, customer) reads cookies and stays uncached. Any component that calls `cookies()`, `headers()` or awaits `searchParams` must render inside a `<Suspense>` boundary.
+- `params`, `searchParams` and `cookies()` are Promises: `const { handle } = await params`.
 - Call `notFound()` for unknown products instead of rendering an error UI.
 
 ## Mutations
 
 - Mutations go through **Server Actions** in `src/actions/*` (`"use server"`).
 - Actions validate input with zod, never trust client data, and return a typed `ActionResult` instead of throwing to the client.
-- After a cart mutation, call `revalidatePath("/", "layout")` so the server-rendered cart refreshes.
+- After a cart mutation, call `refresh()` (from `next/cache`) so the server-rendered cart refreshes; use `updateTag(tag)` when a cached tag must be invalidated with read-your-writes semantics.
+- There is no `middleware.ts`; route protection (checkout requires login) lives in Server Actions and Server Components.
 - Use `useTransition` / `useActionState` on the client for pending states.
 
 ## Routing & UX
