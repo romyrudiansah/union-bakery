@@ -75,9 +75,38 @@ describe("apiFetch", () => {
       jsonResponse({ success: false, message: "Whoa, slow down!", code: 2 }, 429),
     )
 
-    const error = (await apiFetch("/login").catch((e: unknown) => e)) as ApiError
+    const error = (await apiFetch("/login", { method: "POST", body: {} }).catch(
+      (e: unknown) => e,
+    )) as ApiError
 
     expect(error.isRateLimited).toBe(true)
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+  })
+
+  it("retries GET reads after a 429 and returns the eventual data", async () => {
+    vi.useFakeTimers()
+    fetchMock
+      .mockResolvedValueOnce(jsonResponse({ success: false, code: 2 }, 429))
+      .mockResolvedValueOnce(jsonResponse({ success: true, data: ["ok"] }))
+
+    const result = apiFetch("/all-products")
+    await vi.runAllTimersAsync()
+
+    await expect(result).resolves.toEqual(["ok"])
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+    vi.useRealTimers()
+  })
+
+  it("stops retrying after the configured number of attempts", async () => {
+    vi.useFakeTimers()
+    fetchMock.mockImplementation(async () => jsonResponse({ success: false, code: 2 }, 429))
+
+    const result = apiFetch("/all-products", { retries: 1 }).catch((e: unknown) => e)
+    await vi.runAllTimersAsync()
+
+    expect(await result).toMatchObject({ status: 429, code: API_ERROR_CODE.RATE_LIMITED })
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+    vi.useRealTimers()
   })
 
   it("maps non-JSON responses to an ApiError", async () => {

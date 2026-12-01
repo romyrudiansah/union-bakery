@@ -4,12 +4,28 @@ import { API_ERROR_CODE, ApiError, NETWORK_ERROR_CODE, toFieldErrors } from "./e
 import type { ApiEnvelope } from "./types"
 
 const DEFAULT_TIMEOUT_MS = 10_000
+const DEFAULT_READ_RETRIES = 2
+const RETRY_BASE_DELAY_MS = 1_000
+const MAX_RETRY_DELAY_MS = 5_000
 
 type ApiRequestOptions = {
   method?: "GET" | "POST"
   body?: unknown
   token?: string
   timeoutMs?: number
+  /** Retries after a 429 response. Defaults to 2 for GET reads and 0 for mutations. */
+  retries?: number
+}
+
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
+
+function getRetryDelay(response: Response, attempt: number): number {
+  const retryAfterSeconds = Number(response.headers.get("retry-after"))
+  const delay =
+    Number.isFinite(retryAfterSeconds) && retryAfterSeconds > 0
+      ? retryAfterSeconds * 1000
+      : RETRY_BASE_DELAY_MS * (attempt + 1) + Math.random() * 250
+  return Math.min(delay, MAX_RETRY_DELAY_MS)
 }
 
 function getBaseUrl(): string {
@@ -31,26 +47,38 @@ async function parseEnvelope<T>(response: Response): Promise<ApiEnvelope<T>> {
 }
 
 export async function apiFetch<T>(path: string, options: ApiRequestOptions = {}): Promise<T> {
-  const { method = "GET", body, token, timeoutMs = DEFAULT_TIMEOUT_MS } = options
+  const {
+    method = "GET",
+    body,
+    token,
+    timeoutMs = DEFAULT_TIMEOUT_MS,
+    retries = method === "GET" ? DEFAULT_READ_RETRIES : 0,
+  } = options
 
   const headers: Record<string, string> = { Accept: "application/json" }
   if (body !== undefined) headers["Content-Type"] = "application/json"
   if (token) headers.Authorization = token
 
+  const url = `${getBaseUrl()}${path}`
   let response: Response
-  try {
-    response = await fetch(`${getBaseUrl()}${path}`, {
-      method,
-      headers,
-      body: body === undefined ? undefined : JSON.stringify(body),
-      signal: AbortSignal.timeout(timeoutMs),
-    })
-  } catch (cause) {
-    throw new ApiError({
-      status: 0,
-      code: NETWORK_ERROR_CODE,
-      message: cause instanceof Error ? cause.message : "Network request failed",
-    })
+  for (let attempt = 0; ; attempt++) {
+    try {
+      response = await fetch(url, {
+        method,
+        headers,
+        body: body === undefined ? undefined : JSON.stringify(body),
+        signal: AbortSignal.timeout(timeoutMs),
+      })
+    } catch (cause) {
+      throw new ApiError({
+        status: 0,
+        code: NETWORK_ERROR_CODE,
+        message: cause instanceof Error ? cause.message : "Network request failed",
+      })
+    }
+
+    if (response.status !== 429 || attempt >= retries) break
+    await sleep(getRetryDelay(response, attempt))
   }
 
   const envelope = await parseEnvelope<T>(response)
