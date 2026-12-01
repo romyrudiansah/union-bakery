@@ -1,0 +1,42 @@
+---
+description: Next.js App Router conventions — server/client boundaries, Server Actions, caching, images, metadata.
+globs:
+  - "src/app/**"
+  - "src/actions/**"
+  - "src/components/**"
+alwaysApply: false
+---
+
+# Next.js App Router
+
+## Server vs Client Components
+
+- Components are **Server Components by default**. Add `"use client"` only for state, effects, event handlers, or browser APIs.
+- Push `"use client"` to the leaves (e.g. `AddToCartForm`, `QuantityStepper`), keep pages and layouts on the server.
+- Never import `server-only` modules (`src/lib/api/*`, `src/lib/session.ts`) into client components.
+- Pass only serializable props from server to client components.
+
+## Data fetching
+
+- Read data in Server Components through `src/lib/api/*`. Do not fetch the upstream API from the browser.
+- Product reads use `next: { revalidate }` caching; per-user data (cart, customer) uses `cache: "no-store"`.
+- `params` and `searchParams` are Promises in Next 15+: `const { handle } = await params`.
+- Call `notFound()` for unknown products instead of rendering an error UI.
+
+## Mutations
+
+- Mutations go through **Server Actions** in `src/actions/*` (`"use server"`).
+- Actions validate input with zod, never trust client data, and return a typed `ActionResult` instead of throwing to the client.
+- After a cart mutation, call `revalidatePath("/", "layout")` so the server-rendered cart refreshes.
+- Use `useTransition` / `useActionState` on the client for pending states.
+
+## Routing & UX
+
+- Each route segment that fetches data has `loading.tsx` (skeleton) and, when useful, `error.tsx`.
+- Use `<Link>` for navigation and `redirect()` from actions for post-mutation navigation.
+- Set page metadata via `export const metadata` or `generateMetadata`.
+
+## Performance
+
+- Use `next/image` with explicit `sizes`; remote images come from `cdn.shopify.com` (configured in `next.config.ts`).
+- Use `next/font` for fonts. Avoid client-side libraries when a server render suffices.

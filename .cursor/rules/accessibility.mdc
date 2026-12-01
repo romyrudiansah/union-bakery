@@ -1,0 +1,44 @@
+---
+description: Accessibility (WCAG 2.1 AA) conventions for React components.
+globs:
+  - "**/*.tsx"
+alwaysApply: false
+---
+
+# Accessibility (WCAG 2.1 AA)
+
+Accessibility is an explicit evaluation criterion of the assessment (semantic HTML, keyboard support, basic ARIA).
+
+## Semantic HTML
+
+- `<button>` for actions, `<Link>`/`<a href>` for navigation. Never attach `onClick` to a `div`.
+- Landmarks: one `<header>`, `<nav>`, `<main>`, `<footer>` per page. One `<h1>` per page; headings descend without skipping levels.
+- Lists of products or cart items use `<ul>`/`<li>`.
+
+## Forms
+
+- Every input has a visible `<label>` (shadcn `Label`).
+- Errors are linked with `aria-describedby` and set `aria-invalid`; form-level errors use `role="alert"`.
+- Disabled submit buttons explain why nearby (e.g. "Out of stock").
+
+## Keyboard & focus
+
+- Everything interactive is reachable with Tab in visual order and has a visible `focus-visible` ring.
+- Drawers and dialogs (cart, delivery date) trap focus, close on `Escape`, and return focus to the trigger. Use shadcn `Sheet`/`Dialog`/`Popover` (Radix) which handle this.
+- Provide a "Skip to content" link in the root layout.
+
+## ARIA
+
+- Prefer native semantics; add ARIA only when needed.
+- Icon-only buttons need `aria-label`. Toggles expose `aria-expanded`/`aria-pressed`. Active nav links use `aria-current="page"`.
+- Async status (cart updates, toasts) is announced via live regions (`sonner` does this).
+
+## Media & color
+
+- Meaningful images have descriptive `alt`; decorative images use `alt=""`.
+- Text contrast >= 4.5:1 (3:1 for large text). Never convey state by color alone.
+
+## Verification
+
+- Component tests and Playwright specs include axe checks (see `testing.mdc`).
+- Do a manual keyboard pass on any new interactive surface.

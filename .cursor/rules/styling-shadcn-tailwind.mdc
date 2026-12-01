@@ -1,0 +1,32 @@
+---
+description: Tailwind CSS + shadcn/ui styling conventions, design tokens, and responsive breakpoints.
+globs:
+  - "**/*.tsx"
+  - "**/*.css"
+alwaysApply: false
+---
+
+# Styling: Tailwind + shadcn/ui
+
+## Tokens
+
+- Design tokens (colors, fonts, radii) come from the Figma file and live as CSS variables in `src/app/globals.css` (`@theme` / shadcn variables).
+- Use semantic utilities (`bg-primary`, `text-muted-foreground`) instead of raw hex values. Arbitrary values (`w-[371px]`) only when the design demands an exact size and no token fits.
+- No inline `style` attributes except for truly dynamic values.
+
+## shadcn/ui
+
+- Generated primitives live in `src/components/ui/`. Add them with `pnpm dlx shadcn@latest add <name>`.
+- Prefer wrapping or composing primitives in feature components over editing generated files. Small, deliberate edits to match the design are allowed.
+- Merge classes with `cn()` from `@/lib/utils`.
+
+## Responsive
+
+- Mobile-first. Required layouts: mobile (360+) and desktop (1280+). Tablet (768–1023) is our own judgement since Figma has no tablet frame.
+- Check at 360, 768, 1024, 1280, and 1440 widths. No horizontal scrolling at any width.
+- Prefer fluid layouts (grid, flex, `max-w-*`, `aspect-*`) over fixed pixel widths.
+
+## Interaction states
+
+- Every interactive element has visible `hover`, `focus-visible`, `disabled`, and loading styles.
+- Respect `prefers-reduced-motion` for transitions (`motion-safe:` / `motion-reduce:`).

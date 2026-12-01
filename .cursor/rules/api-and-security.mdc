@@ -1,0 +1,44 @@
+---
+description: Natron API integration (BFF), session cookies, validation, and security rules.
+globs:
+  - "src/lib/**"
+  - "src/actions/**"
+  - "src/middleware.ts"
+alwaysApply: false
+---
+
+# API integration & security
+
+## Architecture (BFF)
+
+- The browser never calls `api-natron.antikode.dev` directly. Server Components and Server Actions call it via `src/lib/api/*`.
+- Every module in `src/lib/api/` and `src/lib/session.ts` starts with `import "server-only"`.
+- Base URL comes from `process.env.API_BASE_URL` (server-only). Never prefix it with `NEXT_PUBLIC_`.
+
+## Response envelope
+
+- Success: `{ success: true, data }`. Error: `{ success: false, message, code, errors? }`.
+- `apiFetch` parses the envelope and throws `ApiError` (`status`, `code`, `message`, `fieldErrors`) on failure. Callers never parse raw responses.
+- Error codes: `0` server error, `2` rate limited (429), `3` invalid input, `4` email taken, `5` invalid credentials, `6` not authenticated (401).
+- Map codes to user-friendly copy in one place (`getErrorMessage`). Code `6` clears the session.
+
+## Rate limits
+
+- Limits are tight (e.g. login 3 req / 10 s, cart mutations 3 req / 2–5 s). Cache product reads, disable controls while a mutation is pending, and debounce quantity changes.
+- On `429`, show a "please wait" message; do not auto-retry in a loop.
+
+## Session
+
+- Access token, `cartId`, and pending checkout data live in **httpOnly, secure, sameSite=lax** cookies set by Server Actions.
+- Token cookie expiry follows `expiresAt` from login/register.
+- Cart IDs contain `?key=...` — store and send them unmodified.
+
+## Validation
+
+- Validate every action input with zod (`src/lib/validation.ts`), sharing schemas with client forms.
+- Client validation is UX only; the server action re-validates.
+
+## Output safety
+
+- Never use `dangerouslySetInnerHTML`. Product descriptions render as plain text.
+- Never log tokens, passwords, or full request/response bodies.

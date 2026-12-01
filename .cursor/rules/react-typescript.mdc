@@ -1,0 +1,38 @@
+---
+description: React + TypeScript conventions for components, hooks, and modules.
+globs:
+  - "**/*.ts"
+  - "**/*.tsx"
+alwaysApply: false
+---
+
+# React + TypeScript
+
+## TypeScript
+
+- `strict` mode is on. No `any`; use `unknown` and narrow. No non-null assertions unless the invariant is obvious.
+- Type API payloads in `src/lib/api/types.ts`. Do not redeclare API shapes inside components.
+- Prefer `type` aliases for props and unions; export types that cross module boundaries.
+- Use `async/await`, never `.then()` chains.
+
+## Components
+
+- Function components with named exports, one component per file, file name = component name (`ProductCard.tsx`).
+- Props are explicit (`type ProductCardProps = { ... }`). Avoid boolean prop explosions; prefer composition and `children`.
+- Keep components presentational where possible; put data access in Server Components or Server Actions.
+- Lift state only as far as needed. No global store unless several distant components share mutable state.
+
+## Hooks
+
+- Follow the Rules of Hooks. Custom hooks start with `use` and live next to their feature or in `src/hooks/`.
+- Derive values during render instead of syncing them with `useEffect`.
+- Memoize (`useMemo`, `useCallback`, `memo`) only when a measured or obvious re-render cost exists.
+
+## Errors
+
+- Every async boundary handles failure: Server Actions return `{ ok: false, error }`, pages use `error.tsx` or inline fallbacks.
+- Show user-friendly messages; never surface raw stack traces or upstream payloads.
+
+## Imports
+
+- Use the `@/` alias for `src/`. Group imports: external, `@/`, relative.
