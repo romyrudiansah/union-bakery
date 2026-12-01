@@ -4,7 +4,8 @@ import { API_ERROR_CODE, ApiError, NETWORK_ERROR_CODE, toFieldErrors } from "./e
 import type { ApiEnvelope } from "./types"
 
 const DEFAULT_TIMEOUT_MS = 10_000
-const DEFAULT_READ_RETRIES = 2
+// Reads are limited to 3 requests/second; parallel prerender workers routinely exceed that.
+const DEFAULT_READ_RETRIES = 4
 const RETRY_BASE_DELAY_MS = 1_000
 const MAX_RETRY_DELAY_MS = 5_000
 
@@ -13,7 +14,7 @@ type ApiRequestOptions = {
   body?: unknown
   token?: string
   timeoutMs?: number
-  /** Retries after a 429 response. Defaults to 2 for GET reads and 0 for mutations. */
+  /** Retries after a 429 response. Defaults to 4 for GET reads and 0 for mutations. */
   retries?: number
 }
 

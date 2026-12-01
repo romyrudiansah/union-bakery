@@ -9,6 +9,8 @@ import { ProductPurchaseForm } from "./product-purchase-form"
 
 vi.mock("sonner", () => ({ toast: { info: vi.fn(), error: vi.fn(), success: vi.fn() } }))
 
+const noopAddToCart = vi.fn().mockResolvedValue({ ok: true, data: undefined })
+
 const product: ProductDetailView = {
   id: "p1",
   handle: "birthday-cake",
@@ -24,13 +26,13 @@ const product: ProductDetailView = {
 
 describe("ProductPurchaseForm", () => {
   it("enables Add to Cart for an available size", () => {
-    render(<ProductPurchaseForm product={product} />)
+    render(<ProductPurchaseForm product={product} onAddToCart={noopAddToCart} />)
     expect(screen.getByRole("button", { name: "Add to cart" })).toBeEnabled()
   })
 
   it("disables Add to Cart when the selected size is out of stock", async () => {
     const user = userEvent.setup()
-    render(<ProductPurchaseForm product={product} />)
+    render(<ProductPurchaseForm product={product} onAddToCart={noopAddToCart} />)
 
     await user.click(screen.getByRole("radio", { name: /20/ }))
 
@@ -45,6 +47,7 @@ describe("ProductPurchaseForm", () => {
           ...product,
           variants: product.variants.map((v) => ({ ...v, available: false })),
         }}
+        onAddToCart={noopAddToCart}
       />,
     )
     expect(screen.getByRole("button", { name: "Sold out" })).toBeDisabled()
@@ -52,7 +55,7 @@ describe("ProductPurchaseForm", () => {
 
   it("updates the price when another size is selected", async () => {
     const user = userEvent.setup()
-    render(<ProductPurchaseForm product={product} />)
+    render(<ProductPurchaseForm product={product} onAddToCart={noopAddToCart} />)
 
     expect(screen.getByText("600")).toBeInTheDocument()
     await user.click(screen.getByRole("radio", { name: /20/ }))
@@ -77,7 +80,9 @@ describe("ProductPurchaseForm", () => {
   })
 
   it("has no axe violations", async () => {
-    const { container } = render(<ProductPurchaseForm product={product} />)
+    const { container } = render(
+      <ProductPurchaseForm product={product} onAddToCart={noopAddToCart} />,
+    )
     expect(await axe(container)).toHaveNoViolations()
   })
 })

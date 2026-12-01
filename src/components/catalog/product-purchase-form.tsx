@@ -3,6 +3,7 @@
 import { useMemo, useState, useTransition, type FormEvent, type ReactNode } from "react"
 import { toast } from "sonner"
 
+import { useCartDrawer } from "@/components/cart/cart-drawer-provider"
 import { OptionalMessageField } from "@/components/catalog/optional-message-field"
 import { Price } from "@/components/catalog/price"
 import { QuantityStepper } from "@/components/catalog/quantity-stepper"
@@ -23,7 +24,7 @@ type FieldErrors = Partial<Record<keyof AddToCartData, string>>
 
 type ProductPurchaseFormProps = {
   product: ProductDetailView
-  onAddToCart?: (data: AddToCartData) => Promise<ActionResult<unknown>>
+  onAddToCart: (data: AddToCartData) => Promise<ActionResult<unknown>>
   /** Static content rendered between the options and the sticky purchase bar. */
   children?: ReactNode
 }
@@ -37,6 +38,7 @@ export function ProductPurchaseForm({ product, onAddToCart, children }: ProductP
   const [greetingCard, setGreetingCard] = useState("")
   const [errors, setErrors] = useState<FieldErrors>({})
   const [isPending, startTransition] = useTransition()
+  const { openCart } = useCartDrawer()
 
   const selectedVariant = useMemo(
     () => product.variants.find((variant) => variant.id === variantId) ?? null,
@@ -67,14 +69,14 @@ export function ProductPurchaseForm({ product, onAddToCart, children }: ProductP
 
     setErrors({})
 
-    if (!onAddToCart) {
-      toast.info("Cart is not available yet.")
-      return
-    }
-
     startTransition(async () => {
       const result = await onAddToCart(parsed.data)
-      if (!result.ok) toast.error(result.error)
+      if (!result.ok) {
+        toast.error(result.error)
+        return
+      }
+      toast.success(`${product.title} added to your cart.`)
+      openCart()
     })
   }
 

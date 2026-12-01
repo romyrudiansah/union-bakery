@@ -3,6 +3,32 @@
 All notable changes to this project are documented here.
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); entries are grouped by milestone.
 
+## [Milestone 3] - 2026-12-01
+
+Branch: `feature/assessment-cart-auth`
+
+### Added
+
+- Cart API layer (`create-cart`, `cart-line-add`, `get-cart`, `update-cart-line`, `remove-cart-item`, `update-cart-buyer-identity`, `checkout`) and auth API layer (`login`, `register`, `customer`).
+- Server Actions for add/update/remove cart lines, checkout, login, register and logout, returning typed `ActionResult`s.
+- Cart drawer (382 px on desktop, full width on mobile) with line items, debounced quantity stepper, edit view for cake wording / greeting card / quantity, remove, subtotal and an empty state.
+- Header cart button with item count, streamed from the server cart.
+- Delivery details view: date picker (today to +60 days), time slot select and phone number, validated with zod.
+- Checkout success toast; guests are redirected to login and the checkout resumes automatically after login or registration (pending details kept in an httpOnly cookie).
+- Login (`/login`), register (`/register`) and account (`/account`) pages with field-level and API error messages.
+- PDP Add to Cart is wired to the cart and opens the drawer with a confirmation toast.
+- shadcn calendar, popover and select primitives.
+- Tests for cart mapping, delivery date rules, checkout action (guest and logged-in paths) and login with checkout resume.
+
+### Changed
+
+- GET reads retry up to four times after a `429`, because parallel prerendering exceeded the read limit.
+- Auth cookie falls back to a 30-day lifetime when the API expiry is missing or invalid.
+
+### Documentation
+
+- README: cart, checkout resume and account architecture, new folders, delivery/phone/fee assumptions, and M3 marked completed.
+
 ## [Milestone 2] - 2026-12-01
 
 Branch: `feature/assessment-catalog`

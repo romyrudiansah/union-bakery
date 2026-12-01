@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { Suspense } from "react"
 
+import { addToCartAction } from "@/actions/cart"
 import { Breadcrumbs } from "@/components/catalog/breadcrumbs"
 import { ProductDetailSkeleton } from "@/components/catalog/product-detail-skeleton"
 import { ProductGallery } from "@/components/catalog/product-gallery"
@@ -47,7 +48,7 @@ async function ProductDetails({ params }: Pick<PageProps<"/shop/[handle]">, "par
         <div className="lg:sticky lg:top-18 lg:self-start">
           <ProductGallery images={product.images} title={product.title} />
         </div>
-        <ProductPurchaseForm product={product}>
+        <ProductPurchaseForm product={product} onAddToCart={addToCartAction}>
           <TermsAndConditions />
         </ProductPurchaseForm>
       </div>
