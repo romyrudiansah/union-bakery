@@ -1,0 +1,45 @@
+---
+description: Git branching, milestone merge flow, and Conventional Commits.
+alwaysApply: true
+---
+
+# Git workflow
+
+## Branching
+
+- Never develop or commit directly on `main`.
+- One branch per milestone: `feature/assessment-<scope>` (e.g. `feature/assessment-catalog`), created from the latest `main`.
+- Merge back with `git merge --no-ff <branch>` after validation, then push `main`.
+- Never force-push, reset, or rewrite `main`. Never delete remote branches without approval.
+- Never resolve conflicts by blindly picking one side.
+
+## Milestone flow
+
+Branch → implement → validate (lint, typecheck, test, build) → update README + CHANGELOG → review diff (no secrets, no debug output) → commit → push branch → merge into `main` → re-validate → push `main` → verify with `git log` / `git ls-remote`.
+
+The detailed checklist and report template live in the `git-milestone-workflow` skill.
+
+## Conventional Commits
+
+```
+<type>(<scope>): <subject>
+
+<body>
+```
+
+- Types: `feat`, `fix`, `refactor`, `perf`, `style`, `docs`, `test`, `build`, `ci`, `chore`, `revert`.
+- Scopes: `app`, `catalog`, `cart`, `auth`, `checkout`, `ui`, `api`, `config`, `deps`, `docs`, `tests`, `agents`.
+- Subject: imperative mood, lowercase, no trailing period, max 72 chars.
+- Body: wrap at 100 columns, explain *why* rather than *what*.
+
+Examples:
+
+- `feat(cart): add cake wording to cart line items`
+- `fix(auth): resume pending checkout after login`
+- `chore(agents): replace nuxt cursor config with next.js assessment setup`
+
+## Never commit
+
+- `.env*` files except `.env.example`.
+- Build output (`.next/`, `coverage/`, `playwright-report/`, `test-results/`).
+- Credentials, access tokens, or test account passwords.

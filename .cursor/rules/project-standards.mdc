@@ -1,0 +1,36 @@
+---
+description: Core project standards for the Antikode Cake E-commerce assessment — source of truth, communication, honesty, tooling, documentation.
+alwaysApply: true
+---
+
+# Project standards
+
+## Source of truth
+
+- The Antikode brief is the source of truth. Its extracted requirements live in [docs/requirements.md](mdc:docs/requirements.md). Do not invent requirements; record assumptions there and in the README.
+- Required stack: **Next.js App Router (>= 15), TypeScript, Tailwind CSS, shadcn/ui**. Do not introduce Vue/Nuxt or another UI framework.
+- Visual source: the Figma file linked in `docs/requirements.md` (desktop + mobile frames).
+- API source: `https://api-natron.antikode.dev/docs`.
+
+## Communication
+
+- Talk to the user in **Indonesian**. Code, identifiers, commit messages, and project docs (README, CHANGELOG) are in **English**.
+- Never claim something was tested, built, pushed, merged, or deployed without having verified it in this session.
+
+## Tooling
+
+- Package manager: **pnpm** only. Do not commit `package-lock.json` or `yarn.lock`.
+- Before handing off any change, run the gates that apply: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`.
+- Adding a dependency needs a concrete reason; prefer the platform, React, and existing deps first.
+
+## Code quality
+
+- Small, focused modules and components. Prefer explicit types and clear names over comments.
+- Comments only explain constraints the code cannot show (e.g. API quirks, rate limits).
+- No `console.log` in committed code. No dead code, no unused exports.
+
+## Documentation
+
+- Every milestone updates **README.md** and **CHANGELOG.md** before it is committed.
+- Docs describe only what exists. Mark features `Completed` only after verification.
+- Never put secrets, tokens, or real credentials in docs or examples.

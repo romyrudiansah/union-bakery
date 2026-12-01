@@ -1,0 +1,31 @@
+---
+description: Testing conventions — Vitest + Testing Library for units/components, Playwright + axe for E2E.
+globs:
+  - "**/*.test.ts"
+  - "**/*.test.tsx"
+  - "tests/**"
+  - "vitest.config.*"
+  - "playwright.config.*"
+alwaysApply: false
+---
+
+# Testing
+
+## Vitest (unit + component)
+
+- Files: `*.test.ts(x)` co-located with the module under test.
+- Use `@testing-library/react` + `@testing-library/user-event`. Query by role/label/text, not CSS selectors or test IDs.
+- Cover pure logic first (envelope parsing, error mapping, formatting, zod schemas), then interactive components (quantity stepper, add-to-cart disabled state, form validation).
+- Server-only modules are tested by mocking `fetch` (`vi.stubGlobal("fetch", ...)`); `server-only` is aliased to an empty module in `vitest.config.ts`.
+- Accessibility: assert no axe violations on interactive components via `vitest-axe`.
+
+## Playwright (E2E)
+
+- Specs live in `tests/e2e/*.spec.ts`. Projects: desktop chromium and mobile chromium.
+- E2E runs against the real API, which is rate limited: keep specs few, serial, and focused on critical flows.
+- Credentials for authenticated flows come from `E2E_EMAIL` / `E2E_PASSWORD` env vars; skip those specs when unset.
+- Use `getByRole` / `getByLabel`. Include an `AxeBuilder` scan for each page under test.
+
+## Reporting
+
+- Report only results that actually ran. If a suite is skipped, say so and why.
