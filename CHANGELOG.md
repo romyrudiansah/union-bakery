@@ -15,6 +15,7 @@ Branch: `feature/assessment-verification`
 
 - Registration always failed with "First Name Required!" / "Last Name Required!" because the live `/register` API expects camelCase `firstName` / `lastName`, while the published docs (and our client) used snake_case.
 - Browser autofill painted a pale blue background on underlined form fields; autofilled inputs now keep the card background colour.
+- Buttons, links, select triggers/options and other clickable controls now use a pointer cursor; disabled controls use `not-allowed`.
 
 ### Changed
 
