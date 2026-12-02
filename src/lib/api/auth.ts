@@ -18,13 +18,14 @@ export function login(input: LoginInput): Promise<AuthToken> {
 }
 
 export function register(input: RegisterInput): Promise<AuthToken> {
+  // The published docs show snake_case, but the live API only accepts camelCase names.
   return apiFetch<AuthToken>("/register", {
     method: "POST",
     body: {
       email: input.email,
       password: input.password,
-      first_name: input.firstName,
-      last_name: input.lastName,
+      firstName: input.firstName,
+      lastName: input.lastName,
     },
   })
 }

@@ -22,6 +22,8 @@ const API_FIELD_TO_FORM: Record<string, keyof RegisterFormValues> = {
   password: "password",
   first_name: "firstName",
   last_name: "lastName",
+  firstName: "firstName",
+  lastName: "lastName",
 }
 
 export function RegisterForm() {
