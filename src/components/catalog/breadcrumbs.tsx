@@ -8,7 +8,7 @@ export type BreadcrumbItem = {
 
 export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
   return (
-    <nav aria-label="Breadcrumb" className="bg-army-dark px-4 py-2.5 text-white lg:px-10">
+    <nav aria-label="Breadcrumb" className="bg-army-dark px-4 py-2.5 text-white lg:px-8 xl:px-10">
       <ol className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] leading-4 font-bold uppercase lg:text-xs">
         {items.map((item, index) => {
           const isLast = index === items.length - 1

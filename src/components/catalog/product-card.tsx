@@ -15,7 +15,7 @@ type ProductCardProps = {
 
 export function ProductCard({
   product,
-  sizes = "(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw",
+  sizes = "(min-width: 1280px) 25vw, (min-width: 768px) 33vw, 50vw",
   className,
   preload = false,
 }: ProductCardProps) {
@@ -29,7 +29,7 @@ export function ProductCard({
             fill
             sizes={sizes}
             preload={preload}
-            className="object-cover transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none"
+            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
           />
         ) : (
           <div className="flex size-full items-center justify-center text-xs text-muted-foreground uppercase">
@@ -38,7 +38,7 @@ export function ProductCard({
         )}
       </div>
       <div className="flex items-start justify-between gap-3">
-        <h3 className="text-xs leading-4 font-semibold text-raisin uppercase sm:text-sm lg:text-base lg:leading-6">
+        <h3 className="text-xs leading-4 font-semibold text-raisin uppercase transition-colors duration-300 group-hover:text-army sm:text-sm lg:text-base lg:leading-6">
           <Link
             href={`/shop/${product.handle}`}
             className="decoration-1 underline-offset-4 group-hover:underline after:absolute after:inset-0 focus-visible:outline-none after:focus-visible:outline-2 after:focus-visible:outline-offset-2 after:focus-visible:outline-army"

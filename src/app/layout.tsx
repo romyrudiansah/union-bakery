@@ -7,6 +7,7 @@ import { CartButton } from "@/components/cart/cart-button"
 import { CartDrawerProvider } from "@/components/cart/cart-drawer-provider"
 import { CartButtonSlot, CartDrawerSlot } from "@/components/cart/cart-slots"
 import { AccountLink } from "@/components/layout/header-actions"
+import { SmoothHashScroll } from "@/components/layout/section-link"
 import { SiteFooter } from "@/components/layout/site-footer"
 import { SiteHeader } from "@/components/layout/site-header"
 import { Toaster } from "@/components/ui/sonner"
@@ -50,6 +51,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${montserrat.variable} ${ebGaramond.variable} ${rozhaOne.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
@@ -59,6 +61,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
+        <SmoothHashScroll />
         <CartDrawerProvider>
           <SiteHeader
             cartSlot={

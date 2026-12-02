@@ -1,6 +1,6 @@
-import Link from "next/link"
 import type { ReactNode } from "react"
 
+import { SectionLink } from "@/components/layout/section-link"
 import { FOOTER_CONTACT_ID, FOOTER_NAV, type NavLink } from "@/lib/navigation"
 
 type FooterColumnProps = {
@@ -32,7 +32,7 @@ function FooterLinks({ links }: { links: readonly NavLink[] }) {
 
 function FooterLink({ link }: { link: NavLink }) {
   const className =
-    "text-sm leading-5 font-bold uppercase underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+    "nav-underline text-sm leading-5 font-bold uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
 
   if (link.external) {
     return (
@@ -52,16 +52,16 @@ function FooterLink({ link }: { link: NavLink }) {
   }
 
   return (
-    <Link href={link.href} className={className}>
+    <SectionLink href={link.href} className={className}>
       {link.label}
-    </Link>
+    </SectionLink>
   )
 }
 
 export function SiteFooter() {
   return (
     <footer className="bg-raisin text-white">
-      <div className="grid grid-cols-1 gap-8 px-4 py-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6 lg:px-10 lg:py-15">
+      <div className="grid grid-cols-1 gap-8 px-4 py-10 sm:grid-cols-2 lg:gap-8 lg:px-8 lg:py-12 xl:grid-cols-4 xl:gap-6 xl:px-10 xl:py-15">
         <FooterColumn title="Union Bakery">
           <FooterLinks links={FOOTER_NAV.brand} />
         </FooterColumn>
@@ -86,7 +86,7 @@ export function SiteFooter() {
         </FooterColumn>
       </div>
 
-      <div className="flex flex-col gap-1 border-t border-white/20 px-4 py-4 text-xs leading-4 font-medium text-white/70 sm:flex-row sm:gap-4 lg:px-10">
+      <div className="flex flex-col gap-1 border-t border-white/20 px-4 py-4 text-xs leading-4 font-medium text-white/70 sm:flex-row sm:gap-4 lg:px-8 xl:px-10">
         <p>© 2024 The Union Group. All rights reserved.</p>
         <p>Site by Antikode.</p>
       </div>

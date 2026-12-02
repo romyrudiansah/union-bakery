@@ -1,12 +1,12 @@
 "use client"
 
-import Link from "next/link"
 import { usePathname } from "next/navigation"
-import type { ReactNode } from "react"
+import { useEffect, useState, type ReactNode } from "react"
 
 import { Logo } from "@/components/layout/logo"
 import { MobileNav } from "@/components/layout/mobile-nav"
 import { navItemClassName } from "@/components/layout/nav-styles"
+import { SectionLink } from "@/components/layout/section-link"
 import { AUTH_ROUTES, PRIMARY_NAV } from "@/lib/navigation"
 import { cn } from "@/lib/utils"
 
@@ -17,7 +17,7 @@ type SiteHeaderProps = {
 
 function AuthHeader() {
   return (
-    <header className="flex h-14 items-center justify-center px-4 lg:h-18">
+    <header className="flex h-14 items-center justify-center px-4 lg:h-16 xl:h-18">
       <Logo tone="army" />
     </header>
   )
@@ -25,33 +25,48 @@ function AuthHeader() {
 
 export function SiteHeader({ cartSlot, accountSlot }: SiteHeaderProps) {
   const pathname = usePathname()
-  if (AUTH_ROUTES.includes(pathname)) return <AuthHeader />
-
   const isOverlay = pathname === "/"
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    if (!isOverlay) return
+
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => window.removeEventListener("scroll", onScroll)
+  }, [isOverlay])
+
+  if (AUTH_ROUTES.includes(pathname)) return <AuthHeader />
 
   return (
     <header
       className={cn(
         "z-40 w-full",
-        isOverlay ? "absolute inset-x-0 top-0 bg-transparent" : "sticky top-0 bg-army",
+        isOverlay
+          ? cn(
+              "fixed inset-x-0 top-0 transition-colors duration-300",
+              scrolled ? "bg-army" : "bg-transparent",
+            )
+          : "sticky top-0 bg-army",
       )}
     >
-      <div className="flex h-14 items-center justify-between px-4 lg:h-18 lg:px-10">
+      <div className="flex h-14 items-center justify-between px-4 lg:h-16 lg:px-8 xl:h-18 xl:px-10">
         <Logo />
 
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-6">
+          <ul className="flex items-center gap-4 xl:gap-6">
             {PRIMARY_NAV.map((item) => {
               const isActive = pathname === item.href
               return (
                 <li key={item.href}>
-                  <Link
+                  <SectionLink
                     href={item.href}
                     aria-current={isActive ? "page" : undefined}
-                    className={cn(navItemClassName, isActive && "underline")}
+                    className={navItemClassName}
                   >
                     {item.label}
-                  </Link>
+                  </SectionLink>
                 </li>
               )
             })}

@@ -34,8 +34,8 @@ async function ShopProducts() {
 
 export default function ShopPage() {
   return (
-    <div className="px-4 pt-8 pb-16 lg:px-10 lg:pt-15 lg:pb-25">
-      <div className="mb-6 flex flex-col gap-1 lg:mb-8">
+    <div className="px-4 pt-8 pb-16 lg:px-8 lg:pt-12 lg:pb-20 xl:px-10 xl:pt-15 xl:pb-25">
+      <div className="mb-6 flex flex-col gap-1 motion-safe:animate-rise lg:mb-8">
         <PageHeading>Handcrafted Signature Cakes</PageHeading>
         <PriceNote />
       </div>

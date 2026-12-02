@@ -7,16 +7,19 @@ import { toast } from "sonner"
 import { removeCartLineAction } from "@/actions/cart"
 import { Price } from "@/components/catalog/price"
 import { describeCartLine, type CartLineView } from "@/lib/cart"
+import { staggerDelay } from "@/lib/motion"
+import { cn } from "@/lib/utils"
 
 type CartLineItemProps = {
   line: CartLineView
   onEdit: (lineId: string) => void
+  enterIndex?: number
 }
 
 const linkButtonClassName =
   "text-xs leading-4 font-medium text-raisin uppercase underline-offset-4 transition-colors hover:text-army hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-army disabled:pointer-events-none disabled:opacity-40"
 
-export function CartLineItem({ line, onEdit }: CartLineItemProps) {
+export function CartLineItem({ line, onEdit, enterIndex = 0 }: CartLineItemProps) {
   const [isPending, startTransition] = useTransition()
   const summary = describeCartLine(line)
 
@@ -31,7 +34,10 @@ export function CartLineItem({ line, onEdit }: CartLineItemProps) {
   return (
     <li
       aria-busy={isPending}
-      className="flex gap-4 border-b border-dashed border-raisin/30 py-4 transition-opacity last:border-b-0 aria-busy:opacity-60"
+      className={cn(
+        "flex gap-4 border-b border-dashed border-raisin/30 py-4 transition-opacity last:border-b-0 aria-busy:opacity-60 motion-safe:animate-rise",
+      )}
+      style={{ animationDelay: staggerDelay(enterIndex) }}
     >
       <div className="relative size-20 shrink-0 overflow-hidden bg-muted">
         {line.image ? (

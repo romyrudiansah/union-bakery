@@ -82,7 +82,7 @@ export function ProductPurchaseForm({ product, onAddToCart, children }: ProductP
 
   return (
     <form onSubmit={handleSubmit} noValidate className="flex flex-1 flex-col">
-      <div className="flex flex-col gap-6 px-4 py-8 lg:px-10 lg:py-10">
+      <div className="flex flex-col gap-6 px-4 py-8 lg:px-8 lg:py-8 xl:px-10 xl:py-10">
         <div className="flex flex-col gap-2 border-b border-raisin/15 pb-6">
           <div className="flex items-start justify-between gap-4">
             <h1 className="text-xl leading-7 font-bold text-raisin uppercase lg:text-2xl lg:leading-8">
@@ -148,7 +148,7 @@ export function ProductPurchaseForm({ product, onAddToCart, children }: ProductP
         {children}
       </div>
 
-      <div className="sticky bottom-0 z-10 mt-auto border-t border-raisin/10 bg-background/95 px-4 py-3 backdrop-blur-sm lg:px-10 lg:py-4">
+      <div className="sticky bottom-0 z-10 mt-auto border-t border-raisin/10 bg-background/95 px-4 py-3 backdrop-blur-sm lg:px-8 lg:py-4 xl:px-10">
         <div className="flex items-center justify-between gap-4 border border-raisin/15 bg-white px-4 py-3 lg:px-6">
           <div className="flex flex-col gap-1">
             <span className="text-[10px] leading-3 font-medium tracking-wide text-muted-foreground uppercase">
@@ -165,7 +165,7 @@ export function ProductPurchaseForm({ product, onAddToCart, children }: ProductP
           <Button
             type="submit"
             disabled={!isAvailable || isPending}
-            className="h-10 px-6 text-xs font-bold tracking-wide uppercase"
+            className="h-11 px-6 text-xs font-bold tracking-wide uppercase"
           >
             {isAvailable ? (isPending ? "Adding…" : "Add to cart") : "Sold out"}
           </Button>
