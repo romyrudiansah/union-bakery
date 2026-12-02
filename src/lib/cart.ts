@@ -73,6 +73,19 @@ export function toCartLineView(line: CartLine): CartLineView {
   }
 }
 
+/** Short line summary shown under the product title, e.g. "20 cm with cake wording". */
+export function describeCartLine(
+  line: Pick<CartLineView, "sizeLabel" | "cakeWording" | "greetingCard">,
+): string {
+  const extras = [
+    line.cakeWording ? "cake wording" : null,
+    line.greetingCard ? "greeting card" : null,
+  ].filter(Boolean)
+  const extrasLabel = extras.length > 0 ? `with ${extras.join(" & ")}` : ""
+  const summary = [line.sizeLabel, extrasLabel].filter(Boolean).join(" ")
+  return summary.charAt(0).toUpperCase() + summary.slice(1)
+}
+
 export function toCartView(cart: Cart): CartView {
   const lines = cart.lines.nodes.map(toCartLineView)
   return {

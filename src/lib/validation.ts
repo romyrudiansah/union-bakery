@@ -70,14 +70,17 @@ export const loginSchema = z.object({
 
 export type LoginFormValues = z.input<typeof loginSchema>
 
+export const PASSWORD_MIN = 5
+export const PASSWORD_MAX = 40
+
 export const registerSchema = z.object({
   firstName: z.string().trim().min(1, "Please enter your first name").max(50),
   lastName: z.string().trim().min(1, "Please enter your last name").max(50),
   email,
   password: z
     .string()
-    .min(5, "Password must be at least 5 characters")
-    .max(40, "Password must be 40 characters or fewer"),
+    .min(PASSWORD_MIN, `Password must be at least ${PASSWORD_MIN} characters`)
+    .max(PASSWORD_MAX, `Password must be ${PASSWORD_MAX} characters or fewer`),
 })
 
 export type RegisterFormValues = z.input<typeof registerSchema>

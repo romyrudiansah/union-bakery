@@ -25,7 +25,7 @@ const { ApiError } = await import("@/lib/api/errors")
 const credentials = { email: "Jane@Example.com", password: "secret" }
 const pendingDelivery = {
   deliveryDate: "2026-12-10",
-  deliveryTime: "09.00 - 12.00",
+  deliveryTime: "11AM - 2PM",
   phone: "081234567890",
 }
 

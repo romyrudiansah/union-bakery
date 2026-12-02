@@ -73,9 +73,23 @@
     @apply font-sans;
   }
   body {
-    @apply bg-background text-foreground;
-    background-image: url("/images/bg-texture.jpg");
-    background-size: 100% auto;
-    background-repeat: repeat-y;
+    @apply bg-background paper-texture text-foreground;
+  }
+}
+
+@utility paper-texture {
+  background-image: url("/images/bg-texture.jpg");
+  background-size: 100% auto;
+  background-repeat: repeat-y;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

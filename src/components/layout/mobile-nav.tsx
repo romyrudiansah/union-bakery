@@ -4,6 +4,7 @@ import { MenuIcon } from "lucide-react"
 import Link from "next/link"
 import { useState, type ReactNode } from "react"
 
+import { navItemClassName } from "@/components/layout/nav-styles"
 import {
   Sheet,
   SheetContent,
@@ -24,7 +25,7 @@ export function MobileNav({ accountSlot }: MobileNavProps) {
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger
         aria-label="Open menu"
-        className="inline-flex size-8 items-center justify-center text-white focus-visible:outline-2 focus-visible:outline-white"
+        className="-mr-2 inline-flex size-10 items-center justify-center text-white focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white"
       >
         <MenuIcon className="size-5" aria-hidden="true" />
       </SheetTrigger>
@@ -34,14 +35,14 @@ export function MobileNav({ accountSlot }: MobileNavProps) {
         <nav aria-label="Mobile" className="mt-16 px-6">
           {/* Close the sheet when any link inside is activated (including slotted ones). */}
           <ul
-            className="flex flex-col gap-6 text-sm font-bold tracking-wide uppercase"
+            className="flex flex-col gap-6"
             onClick={(event) => {
               if ((event.target as HTMLElement).closest("a")) setOpen(false)
             }}
           >
             {PRIMARY_NAV.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="hover:opacity-80">
+                <Link href={item.href} className={navItemClassName}>
                   {item.label}
                 </Link>
               </li>

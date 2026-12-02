@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils"
 
 type StatusMessageProps = {
   title: string
+  titleAs?: "p" | "h1" | "h2"
   description?: string
   action?: ReactNode
   role?: "status" | "alert"
@@ -13,6 +14,7 @@ type StatusMessageProps = {
 /** Shared layout for empty and error states. */
 export function StatusMessage({
   title,
+  titleAs: Title = "p",
   description,
   action,
   role = "status",
@@ -26,7 +28,7 @@ export function StatusMessage({
         className,
       )}
     >
-      <p className="text-base font-semibold text-raisin uppercase">{title}</p>
+      <Title className="text-base font-semibold text-raisin uppercase">{title}</Title>
       {description ? <p className="max-w-md text-sm text-muted-foreground">{description}</p> : null}
       {action ? <div className="mt-2">{action}</div> : null}
     </div>

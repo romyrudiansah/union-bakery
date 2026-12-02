@@ -29,7 +29,7 @@ export function LogoutButton() {
       variant="outline"
       onClick={handleLogout}
       disabled={isPending}
-      className="h-11 px-6 text-xs font-bold tracking-wide uppercase"
+      className="h-12 border-army bg-transparent px-8 text-sm font-bold text-army uppercase hover:bg-army hover:text-white"
     >
       {isPending ? "Logging out…" : "Logout"}
     </Button>

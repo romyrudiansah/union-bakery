@@ -4,20 +4,27 @@ import Link from "next/link"
 import { cn } from "@/lib/utils"
 
 type LogoProps = {
+  tone?: "light" | "army"
   className?: string
 }
 
-export function Logo({ className }: LogoProps) {
+const LOGO_SRC = {
+  light: "/brand/union-bakery-logo.svg",
+  army: "/brand/union-bakery-logo-army.svg",
+} as const
+
+export function Logo({ tone = "light", className }: LogoProps) {
   return (
     <Link
       href="/"
       className={cn(
-        "inline-flex shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white",
+        "inline-flex shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4",
+        tone === "light" ? "focus-visible:outline-white" : "focus-visible:outline-army",
         className,
       )}
     >
       <Image
-        src="/brand/union-bakery-logo.svg"
+        src={LOGO_SRC[tone]}
         alt="Union Bakery home"
         width={136}
         height={48}

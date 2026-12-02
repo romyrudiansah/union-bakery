@@ -6,6 +6,7 @@ import { Suspense } from "react"
 import { LogoutButton } from "@/components/auth/logout-button"
 import { PageHeading } from "@/components/catalog/page-heading"
 import { StatusMessage } from "@/components/common/status-message"
+import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { getCustomer } from "@/lib/api/auth"
 import { ApiError, getErrorMessage } from "@/lib/api/errors"
@@ -15,6 +16,8 @@ import { getAuthToken } from "@/lib/session"
 export const metadata: Metadata = {
   title: "My account",
 }
+
+const accountActionClassName = "h-12 px-8 text-sm font-bold uppercase"
 
 type CustomerResult = { customer: Customer } | { error: string }
 
@@ -45,7 +48,7 @@ async function AccountDetails() {
   const { customer } = result
   return (
     <div className="flex flex-col gap-8">
-      <dl className="grid gap-4 border border-raisin/15 bg-white/60 p-6 text-sm sm:grid-cols-2">
+      <dl className="grid gap-4 bg-white p-4 text-sm sm:grid-cols-2 sm:p-6 lg:p-8">
         <div>
           <dt className="text-xs font-semibold text-muted-foreground uppercase">Name</dt>
           <dd className="mt-1 font-semibold">{customer.displayName}</dd>
@@ -56,12 +59,9 @@ async function AccountDetails() {
         </div>
       </dl>
       <div className="flex flex-wrap gap-3">
-        <Link
-          href="/shop"
-          className="inline-flex h-11 items-center bg-army px-6 text-xs font-bold tracking-wide text-white uppercase hover:bg-army/90"
-        >
-          Continue shopping
-        </Link>
+        <Button asChild className={accountActionClassName}>
+          <Link href="/shop">Continue shopping</Link>
+        </Button>
         <LogoutButton />
       </div>
     </div>

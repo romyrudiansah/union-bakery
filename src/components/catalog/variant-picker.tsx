@@ -15,7 +15,7 @@ export function VariantPicker({ name, legend, variants, value, onChange }: Varia
   return (
     <fieldset className="flex flex-col gap-3">
       <legend className="mb-3 text-sm leading-5 font-semibold uppercase">{legend}</legend>
-      <div className="grid grid-cols-4 gap-2 lg:gap-3">
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:gap-3">
         {variants.map((variant) => {
           const inputId = `${name}-${variant.id}`
           return (
@@ -33,7 +33,7 @@ export function VariantPicker({ name, legend, variants, value, onChange }: Varia
               <label
                 htmlFor={inputId}
                 className={cn(
-                  "flex h-14 cursor-pointer flex-col items-center justify-center border border-dashed border-raisin/40 bg-white/40 text-center transition-colors lg:h-[72px]",
+                  "flex h-16 cursor-pointer flex-col items-center justify-center border border-dashed border-raisin/40 bg-white/40 text-center transition-colors lg:h-[72px]",
                   "peer-checked:border-solid peer-checked:border-army peer-checked:bg-white peer-checked:ring-1 peer-checked:ring-army",
                   "peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-army",
                   "hover:border-army",

@@ -14,7 +14,7 @@ export async function PendingCheckoutNotice() {
   if (!pending) return null
 
   return (
-    <p role="status" className="mb-8 border border-army/30 bg-army/5 p-4 text-sm leading-5">
+    <p role="status" className="border border-army/30 bg-white p-4 text-sm leading-5">
       Log in or create an account to complete your order. Your delivery details are saved and
       checkout will finish automatically.
     </p>

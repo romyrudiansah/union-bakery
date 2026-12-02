@@ -5,7 +5,9 @@ import { useTransition } from "react"
 import { useForm } from "react-hook-form"
 
 import { loginAction } from "@/actions/auth"
+import { authSubmitClassName } from "@/components/auth/auth-card"
 import { FormField } from "@/components/auth/form-field"
+import { PasswordField } from "@/components/auth/password-field"
 import { useAuthOutcome } from "@/components/auth/use-auth-outcome"
 import { Button } from "@/components/ui/button"
 import { loginSchema, type LoginFormValues } from "@/lib/validation"
@@ -35,7 +37,7 @@ export function LoginForm() {
   })
 
   return (
-    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
+    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5">
       {errors.root?.message ? (
         <p
           role="alert"
@@ -49,22 +51,19 @@ export function LoginForm() {
         label="Email"
         type="email"
         autoComplete="email"
+        placeholder="Enter email"
         error={errors.email?.message}
         {...register("email")}
       />
-      <FormField
+      <PasswordField
         id="login-password"
         label="Password"
-        type="password"
         autoComplete="current-password"
+        placeholder="Enter password"
         error={errors.password?.message}
         {...register("password")}
       />
-      <Button
-        type="submit"
-        disabled={isPending}
-        className="mt-2 h-11 w-full text-xs font-bold tracking-wide uppercase"
-      >
+      <Button type="submit" disabled={isPending} className={authSubmitClassName}>
         {isPending ? "Logging in…" : "Login"}
       </Button>
     </form>

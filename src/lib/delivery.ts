@@ -1,12 +1,7 @@
 export const DELIVERY_TIME_ZONE = "Asia/Jakarta"
 export const DELIVERY_WINDOW_DAYS = 60
 
-export const DELIVERY_TIME_SLOTS = [
-  "09.00 - 12.00",
-  "12.00 - 15.00",
-  "15.00 - 18.00",
-  "18.00 - 21.00",
-] as const
+export const DELIVERY_TIME_SLOTS = ["11AM - 2PM", "3PM - 5PM", "6PM - 8PM"] as const
 
 export type DeliveryTimeSlot = (typeof DELIVERY_TIME_SLOTS)[number]
 

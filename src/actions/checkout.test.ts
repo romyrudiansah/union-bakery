@@ -20,7 +20,7 @@ const { checkoutAction } = await import("./checkout")
 
 const delivery = {
   deliveryDate: addDaysToIsoDate(getTodayIsoDate(), 1),
-  deliveryTime: "09.00 - 12.00",
+  deliveryTime: "11AM - 2PM",
   phone: "0812 3456 7890",
 }
 
