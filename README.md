@@ -2,10 +2,11 @@
 
 Cake e-commerce website built for the **Antikode Frontend Developer Test**. Users browse cakes, manage a shopping cart (with cake wording and greeting card messages), enter delivery details, and check out after logging in.
 
-> Status: **Milestone 6 — Deployment.** Production is on Vercel. See [Project Progress](#project-progress--milestones).
+> Status: **Milestone 7 — submitted for review.** Production is live. See [Project Progress](#project-progress--milestones).
 
 - **Production URL:** https://union-bakery-three.vercel.app
 - **Repository:** https://github.com/romyrudiansah/union-bakery
+- **Submission email (draft, not sent):** [docs/submission-email.md](docs/submission-email.md)
 
 ## Project Overview
 
@@ -47,7 +48,7 @@ Cake e-commerce website built for the **Antikode Frontend Developer Test**. User
 - **Backend-for-frontend.** The browser never calls the upstream API. Server Components read data and Server Actions perform mutations through `src/lib/api/client.ts` (`server-only`).
 - **Session in httpOnly cookies.** `src/lib/session.ts` stores the access token (`ub_token`), the cart ID (`ub_cart`) and a pending-checkout payload (`ub_pending_checkout`), so none of them are readable from client JavaScript.
 - **Typed API layer.** `apiFetch` unwraps the `{ success, data }` envelope, applies a timeout, and throws a typed `ApiError` (rate limit, invalid input, invalid credentials, not authenticated, network) that the UI maps to friendly messages.
-- **Caching.** Public product data is cached with `"use cache"` + `cacheLife("hours")` + `cacheTag("products")`; per-user data (cart, customer) stays dynamic and renders inside `<Suspense>`. Home and Shop are prerendered; four product pages are prerendered at build time and the rest are rendered on first visit and then cached (ISR).
+- **Caching.** Public product data is cached with `"use cache"` + `cacheLife("hours")` + `cacheTag("products")`; per-user data (cart, customer) stays dynamic and renders inside `<Suspense>`. Home and Shop are prerendered; one product page is prerendered at build time and the rest are rendered on first visit and then cached (ISR).
 - **Rate limits.** The API allows only a few requests per second. GET reads retry up to four times after a `429` (honouring `Retry-After`, capped at 5 s); mutations never retry automatically. `next build` prerenders in a single worker with low concurrency (`experimental.staticGeneration*` in `next.config.ts`) so parallel workers do not exceed the read limit and fail the build. Cart controls are disabled while a mutation is pending, and quantity changes are submitted once from the edit view (as in the design) instead of on every click.
 - **Cart.** Server Actions in `src/actions/cart.ts` create the cart on the first add (linked to the customer when logged in), add/update/remove lines and call `refresh()` so the header count and the drawer re-render from the server. Cake wording and greeting card are stored as the `Cake Wording` / `Greetings` line attributes. The cart drawer (`src/components/cart/`) switches between the cart, line editor and delivery views; the delivery form (calendar and time select) is lazy-loaded with `next/dynamic` the first time the delivery view opens, so it is not part of every page's JavaScript.
 - **Checkout & login resume.** `checkoutAction` validates the delivery details. Guests get their details saved in the httpOnly `ub_pending_checkout` cookie (30 minutes) and are redirected to `/login?next=checkout`. After a successful login or registration, `finishSignIn` links the cart to the customer and completes the pending checkout in the same Server Action, then the UI shows the success toast. If the resumed checkout fails, the drawer reopens on the delivery view with an error toast.
@@ -91,7 +92,7 @@ docs/requirements.md   # requirement matrix and assumptions
 
 ## Getting Started
 
-Requirements: Node.js >= 20.9 (developed on Node 24) and pnpm.
+Requirements: Node.js 24 (`engines` is pinned to `24.x` so Vercel does not pick a newer major) and pnpm.
 
 ```bash
 pnpm install
@@ -185,16 +186,16 @@ The cart specs remove every line they add at the end of a successful run. Each P
 
 ## Project Progress & Milestones
 
-| Milestone                                 | Branch                            | Status      |
-| ----------------------------------------- | --------------------------------- | ----------- |
-| M0 — Repository & tooling setup           | `feature/assessment-setup`        | Completed   |
-| M1 — Architecture & foundation            | `feature/assessment-architecture` | Completed   |
-| M2 — Catalog (home, shop, product detail) | `feature/assessment-catalog`      | Completed   |
-| M3 — Cart, auth, delivery & checkout      | `feature/assessment-cart-auth`    | Completed   |
-| M4 — UI fidelity & responsive             | `feature/assessment-ui`           | Completed   |
-| M5 — Testing & QA                         | `feature/assessment-testing`      | Completed   |
-| M6 — Deployment                           | `feature/assessment-deployment`   | Completed   |
-| M7 — Final review & submission            | `feature/assessment-final-review` | Not started |
+| Milestone                                 | Branch                            | Status    |
+| ----------------------------------------- | --------------------------------- | --------- |
+| M0 — Repository & tooling setup           | `feature/assessment-setup`        | Completed |
+| M1 — Architecture & foundation            | `feature/assessment-architecture` | Completed |
+| M2 — Catalog (home, shop, product detail) | `feature/assessment-catalog`      | Completed |
+| M3 — Cart, auth, delivery & checkout      | `feature/assessment-cart-auth`    | Completed |
+| M4 — UI fidelity & responsive             | `feature/assessment-ui`           | Completed |
+| M5 — Testing & QA                         | `feature/assessment-testing`      | Completed |
+| M6 — Deployment                           | `feature/assessment-deployment`   | Completed |
+| M7 — Final review & submission            | `feature/assessment-final-review` | Completed |
 
 ## Changelog
 
