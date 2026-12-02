@@ -3,9 +3,24 @@
 All notable changes to this project are documented here.
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); entries are grouped by milestone.
 
-## [Unreleased]
+## [Milestone 6] - 2026-12-02
 
-Branch: `feature/assessment-verification`
+Branch: `feature/assessment-deployment`
+
+### Added
+
+- Production deployment on Vercel linked to `romyrudiansah/union-bakery`, with `API_BASE_URL` set for Production, Preview and Development.
+
+### Fixed
+
+- Vercel production builds failed with `API_BASE_URL is not configured`; the variable is now set in the project.
+- Build-time `429 Too Many Requests` risk reduced further: product-page prerender limited to one handle, static generation concurrency set to 1, and page retries raised to 3.
+
+### Changed
+
+- Deployment protection (Vercel Authentication) disabled so the production URL is publicly reachable for assessment review.
+
+## [Unreleased]
 
 ### Added
 

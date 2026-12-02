@@ -2,7 +2,10 @@
 
 Cake e-commerce website built for the **Antikode Frontend Developer Test**. Users browse cakes, manage a shopping cart (with cake wording and greeting card messages), enter delivery details, and check out after logging in.
 
-> Status: **Pre-deploy verification.** Auth register/login/checkout-resume is verified end-to-end with a throwaway customer. Deployment (M6) comes next. See [Project Progress](#project-progress--milestones).
+> Status: **Milestone 6 — Deployment.** Production is on Vercel. See [Project Progress](#project-progress--milestones).
+
+- **Production URL:** https://union-bakery-romyrudiansahs-projects.vercel.app
+- **Repository:** https://github.com/romyrudiansah/union-bakery
 
 ## Project Overview
 
@@ -190,7 +193,7 @@ The cart specs remove every line they add at the end of a successful run. Each P
 | M3 — Cart, auth, delivery & checkout      | `feature/assessment-cart-auth`    | Completed   |
 | M4 — UI fidelity & responsive             | `feature/assessment-ui`           | Completed   |
 | M5 — Testing & QA                         | `feature/assessment-testing`      | Completed   |
-| M6 — Deployment                           | `feature/assessment-deployment`   | Not started |
+| M6 — Deployment                           | `feature/assessment-deployment`   | Completed   |
 | M7 — Final review & submission            | `feature/assessment-final-review` | Not started |
 
 ## Changelog
