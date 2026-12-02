@@ -3,6 +3,23 @@
 All notable changes to this project are documented here.
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); entries are grouped by milestone.
 
+## [Unreleased]
+
+Branch: `feature/assessment-verification`
+
+### Added
+
+- Playwright `auth-flow` spec that registers a throwaway customer mid-checkout, asserts the order toast, then covers the account page, logout, login and invalid credentials — without needing stored `E2E_*` credentials.
+
+### Fixed
+
+- Registration always failed with "First Name Required!" / "Last Name Required!" because the live `/register` API expects camelCase `firstName` / `lastName`, while the published docs (and our client) used snake_case.
+- Browser autofill painted a pale blue background on underlined form fields; autofilled inputs now keep the card background colour.
+
+### Changed
+
+- `docs/requirements.md` statuses and paths updated to match the verified implementation (`/shop/[handle]`, `src/lib/home-content.ts`).
+
 ## [Milestone 5] - 2026-12-02
 
 Branch: `feature/assessment-testing`

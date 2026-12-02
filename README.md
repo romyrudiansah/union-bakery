@@ -2,7 +2,7 @@
 
 Cake e-commerce website built for the **Antikode Frontend Developer Test**. Users browse cakes, manage a shopping cart (with cake wording and greeting card messages), enter delivery details, and check out after logging in.
 
-> Status: **Milestone 5 — Testing & QA.** The full shopping flow works against the API and follows the Figma frames on desktop and mobile. It is covered by Vitest unit/component tests and Playwright end-to-end specs with axe accessibility scans (see [Testing](#testing)). Deployment comes next. See [Project Progress](#project-progress--milestones).
+> Status: **Pre-deploy verification.** Auth register/login/checkout-resume is verified end-to-end with a throwaway customer. Deployment (M6) comes next. See [Project Progress](#project-progress--milestones).
 
 ## Project Overview
 
@@ -151,6 +151,7 @@ Specs run serially in one worker against the real API, with pauses between cart 
 | `product.spec.ts`              | Sold-out size (`birthday-cake` 20 cm) disables Add to Cart, selected with the keyboard; axe on the product page                                                           | desktop, mobile                                                    |
 | `cart-checkout.spec.ts`        | Guest add with cake wording → drawer → edit quantity → remove; guest checkout redirects to `/login?next=checkout` with the delivery details saved; axe on the open drawer | desktop only (rate limits)                                         |
 | `cart-checkout.spec.ts` (auth) | Checkout resumes and completes right after login                                                                                                                          | desktop, **skipped unless `E2E_EMAIL` and `E2E_PASSWORD` are set** |
+| `auth-flow.spec.ts`            | Registers a throwaway customer mid-checkout (order completes), then covers `/account`, logout, login and invalid credentials                                              | desktop only (rate limits)                                         |
 | `quality.spec.ts`              | No horizontal overflow at 360/768/1024/1280/1440 px on the main routes, hero image preloaded, responsive images declare `sizes`                                           | desktop only (resizes one page)                                    |
 
 The cart specs remove every line they add at the end of a successful run. Each Playwright test uses a fresh browser context, so a failed run can only leave lines in an anonymous cart that nothing references.
@@ -158,7 +159,7 @@ The cart specs remove every line they add at the end of a successful run. Each P
 ## Assumptions & Known Limitations
 
 - **Prices in thousands.** Following the design, catalog prices are shown in thousands of rupiah (`850` = Rp 850.000) with an explanatory note; screen readers get the full amount.
-- **Home imagery.** Figma assets could not be exported (view-only file and Figma API plan limits), so the hardcoded home sections use product photography from the store CDN.
+- **Home imagery.** Marketing copy on Home follows the Figma frames (brief R1). The hero / quality / group-order photos still use store CDN stand-ins while Figma asset export is blocked (MCP rate limit / browser session not signed in). Catalog product data is never invented: only API fields are shown.
 - **Badges.** "Best seller" / "Seasonal" badges in the design are not provided by the API and are therefore not shown.
 - **Out of stock.** A variant is out of stock when `availableForSale` is `false`; it stays selectable (to show it is sold out) but Add to Cart is disabled.
 - **Unknown product URLs** render the not-found UI; because the product page streams inside a Suspense boundary, the HTTP status is 200 rather than 404.
@@ -169,7 +170,8 @@ The cart specs remove every line they add at the end of a successful run. Each P
 - **Cart quantity** is shown as `1x` in the cart list and changed in the edit view, as in the Figma frames.
 - **Not implemented from the auth frames:** "Forgot password" (no API endpoint) and the marketing opt-in checkbox (no API field). The register password hint states the real rule (5–40 characters) instead of the Figma copy, because the API does not enforce the Figma rules.
 - **FAQ, Terms and Privacy** have no designs or content in the brief. FAQ jumps to the footer contact details; Terms and Privacy links point to anchors only.
-- **Account page** styling was checked only in its logged-out state (redirect to login), because no test account was used.
+- **Register API quirk.** The published docs document `first_name` / `last_name`, but the live `/register` endpoint only accepts camelCase `firstName` / `lastName`.
+- **Account page** name, email, logout and login-error paths are covered by the throwaway-customer Playwright flow in `tests/e2e/auth-flow.spec.ts`.
 
 ## Development Workflow
 
