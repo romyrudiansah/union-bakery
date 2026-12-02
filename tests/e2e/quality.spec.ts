@@ -23,7 +23,7 @@ for (const route of ROUTES) {
 
 test("home preloads the hero image and every responsive image declares sizes", async ({ page }) => {
   await page.goto("/")
-  const hero = page.getByRole("img", { name: /es teler cake/i }).first()
+  const hero = page.getByRole("img", { name: /layered union bakery cake/i }).first()
   await expect(hero).toBeVisible()
 
   const preloadedImages = await page.evaluate(() =>
@@ -31,7 +31,7 @@ test("home preloads the hero image and every responsive image declares sizes", a
       (link) => link.getAttribute("imagesrcset") ?? link.href,
     ),
   )
-  expect(preloadedImages.some((href) => href.includes("WholeEsTelerCake"))).toBe(true)
+  expect(preloadedImages.some((href) => href.includes("/home/hero"))).toBe(true)
 
   const imagesWithoutSizes = await page.evaluate(() =>
     Array.from(document.querySelectorAll("img[srcset]"))
