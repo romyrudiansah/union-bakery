@@ -3,6 +3,15 @@
 All notable changes to this project are documented here.
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); entries are grouped by milestone.
 
+## [Milestone 7] - 2026-12-02
+
+Branch: `feature/assessment-final-review`
+
+### Documentation
+
+- Final requirement audit: every Must/Should/Could item in `docs/requirements.md` is Completed. README caching note corrected (one product page is prerendered, not four) and the Node engine note matches `24.x`.
+- Submission email draft added at `docs/submission-email.md`. It was not sent.
+
 ## [Milestone 6] - 2026-12-02
 
 Branch: `feature/assessment-deployment`
