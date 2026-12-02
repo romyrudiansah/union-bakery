@@ -4,7 +4,7 @@ Cake e-commerce website built for the **Antikode Frontend Developer Test**. User
 
 > Status: **Milestone 6 — Deployment.** Production is on Vercel. See [Project Progress](#project-progress--milestones).
 
-- **Production URL:** https://union-bakery-romyrudiansahs-projects.vercel.app
+- **Production URL:** https://union-bakery-three.vercel.app
 - **Repository:** https://github.com/romyrudiansah/union-bakery
 
 ## Project Overview

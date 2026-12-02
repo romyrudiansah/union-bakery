@@ -16,7 +16,7 @@
     "test:e2e": "playwright test"
   },
   "engines": {
-    "node": ">=20.9.0"
+    "node": "24.x"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.10",
