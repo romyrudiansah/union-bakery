@@ -76,6 +76,22 @@
     @apply bg-background paper-texture text-foreground;
   }
 
+  a,
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="option"]:not([aria-disabled="true"]),
+  [role="combobox"]:not([aria-disabled="true"]),
+  [role="menuitem"],
+  summary {
+    @apply cursor-pointer;
+  }
+
+  button:disabled,
+  [aria-disabled="true"],
+  [role="button"][aria-disabled="true"] {
+    @apply cursor-not-allowed;
+  }
+
   /* Chrome/Safari paint a pale blue fill on autofilled inputs; keep brand fields on the card colour. */
   input:is(:-webkit-autofill, :autofill),
   textarea:is(:-webkit-autofill, :autofill),
