@@ -8,17 +8,24 @@ export function HeroSection() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="relative h-[640px] overflow-hidden lg:h-[780px]"
+      className="relative h-[640px] overflow-hidden lg:h-[680px] xl:h-[780px]"
     >
-      <Image src={image.src} alt={image.alt} fill preload sizes="100vw" className="object-cover" />
+      <Image
+        src={image.src}
+        alt={image.alt}
+        fill
+        preload
+        sizes="100vw"
+        className="object-cover motion-safe:animate-kenburns"
+      />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-linear-to-b from-black/40 via-transparent to-black/60 lg:bg-[radial-gradient(ellipse_42%_30%_at_75%_80%,rgb(0_0_0/0.55),transparent)]"
+        className="absolute inset-0 bg-linear-to-b from-black/40 via-transparent to-black/60 xl:bg-[radial-gradient(ellipse_42%_30%_at_75%_80%,rgb(0_0_0/0.55),transparent)]"
       />
-      <div className="absolute inset-x-4 bottom-10 lg:inset-x-auto lg:right-[186px] lg:bottom-[104px] lg:w-[413px]">
+      <div className="absolute inset-x-4 bottom-10 motion-safe:animate-rise motion-safe:[animation-delay:160ms] lg:inset-x-auto lg:right-10 lg:bottom-16 lg:max-w-[360px] xl:right-[186px] xl:bottom-[104px] xl:w-[413px] xl:max-w-none">
         <h1
           id="hero-title"
-          className="text-2xl leading-8 font-bold text-white uppercase drop-shadow-sm lg:text-[32px] lg:leading-10"
+          className="text-2xl leading-8 font-bold text-white uppercase drop-shadow-sm lg:text-[28px] lg:leading-9 xl:text-[32px] xl:leading-10"
         >
           {title}
         </h1>

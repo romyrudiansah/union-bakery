@@ -5,8 +5,8 @@ export function ProductDetailSkeleton() {
     <div role="status" aria-label="Loading product">
       <div className="h-9 bg-army-dark" />
       <div className="grid lg:grid-cols-2">
-        <Skeleton className="aspect-square w-full lg:aspect-auto lg:h-[calc(100svh-7.5rem)] lg:min-h-[480px]" />
-        <div className="flex flex-col gap-6 px-4 py-8 lg:px-10 lg:py-10">
+        <Skeleton className="aspect-square w-full lg:aspect-[4/5] xl:aspect-auto xl:h-[calc(100svh-7.5rem)] xl:min-h-[480px]" />
+        <div className="flex flex-col gap-6 px-4 py-8 lg:px-8 lg:py-8 xl:px-10 xl:py-10">
           <div className="flex items-start justify-between gap-4">
             <Skeleton className="h-7 w-2/3" />
             <Skeleton className="h-7 w-14" />

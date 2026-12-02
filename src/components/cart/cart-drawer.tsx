@@ -64,7 +64,7 @@ function CloseButton() {
 
 function EmptyCart({ onClose }: { onClose: () => void }) {
   return (
-    <div className="flex flex-1 flex-col items-center justify-center gap-3 px-6 text-center">
+    <div className="flex flex-1 flex-col items-center justify-center gap-3 px-6 text-center motion-safe:animate-rise">
       <p className="text-base leading-6 font-semibold text-raisin uppercase">Your cart is empty</p>
       <p className="max-w-64 text-sm leading-5 text-muted-foreground">
         Browse our handcrafted signature cakes and add your favourite.
@@ -148,10 +148,11 @@ export function CartDrawer({ cart }: CartDrawerProps) {
         {activeView === "cart" && cart && hasItems ? (
           <>
             <ul className="flex-1 overflow-y-auto px-4 lg:px-5" aria-label="Cart items">
-              {lines.map((line) => (
+              {lines.map((line, index) => (
                 <CartLineItem
                   key={line.id}
                   line={line}
+                  enterIndex={index}
                   onEdit={(lineId) => setView({ name: "edit", lineId })}
                 />
               ))}

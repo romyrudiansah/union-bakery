@@ -1,10 +1,10 @@
 "use client"
 
 import { MenuIcon } from "lucide-react"
-import Link from "next/link"
 import { useState, type ReactNode } from "react"
 
 import { navItemClassName } from "@/components/layout/nav-styles"
+import { SectionLink } from "@/components/layout/section-link"
 import {
   Sheet,
   SheetContent,
@@ -25,7 +25,7 @@ export function MobileNav({ accountSlot }: MobileNavProps) {
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger
         aria-label="Open menu"
-        className="-mr-2 inline-flex size-10 items-center justify-center text-white focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white"
+        className="-mr-2 inline-flex size-11 items-center justify-center text-white focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white"
       >
         <MenuIcon className="size-5" aria-hidden="true" />
       </SheetTrigger>
@@ -42,9 +42,9 @@ export function MobileNav({ accountSlot }: MobileNavProps) {
           >
             {PRIMARY_NAV.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className={navItemClassName}>
+                <SectionLink href={item.href} className={navItemClassName}>
                   {item.label}
-                </Link>
+                </SectionLink>
               </li>
             ))}
             <li>{accountSlot}</li>

@@ -10,9 +10,9 @@ export function GroupOrderSection() {
     <section
       id={id}
       aria-labelledby="group-order-title"
-      className="grid scroll-mt-20 items-center gap-8 px-4 py-12 lg:grid-cols-[1fr_668px] lg:gap-16 lg:py-20 lg:pr-10 lg:pl-20"
+      className="group grid scroll-mt-20 items-center gap-8 px-4 py-12 lg:grid-cols-2 lg:gap-10 lg:px-8 lg:py-16 xl:grid-cols-[minmax(0,1fr)_668px] xl:gap-16 xl:py-20 xl:pr-10 xl:pl-20"
     >
-      <div className="flex max-w-[438px] flex-col gap-6">
+      <div className="reveal-on-scroll flex max-w-[438px] flex-col gap-6">
         <span
           aria-hidden="true"
           className="block h-8 w-[90px] bg-army mask-[url(/brand/union-bakery-logo.svg)] mask-contain mask-left mask-no-repeat"
@@ -27,19 +27,19 @@ export function GroupOrderSection() {
           href={cta.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex h-10 w-fit items-center bg-army px-4 text-sm font-bold text-white uppercase transition-colors hover:bg-army-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-army"
+          className="inline-flex h-10 w-fit items-center bg-army px-4 text-sm font-bold text-white uppercase transition-[background-color,transform] duration-200 hover:bg-army-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-army motion-safe:active:translate-y-px"
         >
           {cta.label}
           <span className="sr-only"> about group orders on WhatsApp (opens in a new tab)</span>
         </a>
       </div>
-      <div className="relative aspect-[668/534] w-full overflow-hidden">
+      <div className="reveal-on-scroll relative aspect-[668/534] w-full overflow-hidden">
         <Image
           src={image.src}
           alt={image.alt}
           fill
-          sizes="(min-width: 1024px) 668px, 100vw"
-          className="object-cover"
+          sizes="(min-width: 1280px) 668px, (min-width: 1024px) 50vw, 100vw"
+          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
         />
       </div>
     </section>

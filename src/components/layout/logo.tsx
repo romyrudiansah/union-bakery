@@ -18,7 +18,7 @@ export function Logo({ tone = "light", className }: LogoProps) {
     <Link
       href="/"
       className={cn(
-        "inline-flex shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4",
+        "inline-flex shrink-0 transition-opacity duration-300 hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4",
         tone === "light" ? "focus-visible:outline-white" : "focus-visible:outline-army",
         className,
       )}
@@ -29,7 +29,7 @@ export function Logo({ tone = "light", className }: LogoProps) {
         width={136}
         height={48}
         loading="eager"
-        className="h-8 w-auto lg:h-12"
+        className="h-8 w-auto lg:h-10 xl:h-12"
       />
     </Link>
   )

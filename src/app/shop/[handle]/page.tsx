@@ -48,12 +48,14 @@ async function ProductDetails({ params }: Pick<PageProps<"/shop/[handle]">, "par
         ]}
       />
       <div className="grid lg:grid-cols-2">
-        <div className="lg:sticky lg:top-18 lg:self-start">
+        <div className="motion-safe:animate-rise lg:sticky lg:top-16 lg:self-start xl:top-18">
           <ProductGallery images={product.images} title={product.title} />
         </div>
-        <ProductPurchaseForm product={product} onAddToCart={addToCartAction}>
-          <TermsAndConditions />
-        </ProductPurchaseForm>
+        <div className="motion-safe:animate-rise motion-safe:[animation-delay:120ms]">
+          <ProductPurchaseForm product={product} onAddToCart={addToCartAction}>
+            <TermsAndConditions />
+          </ProductPurchaseForm>
+        </div>
       </div>
     </>
   )

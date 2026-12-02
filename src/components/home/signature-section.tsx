@@ -11,11 +11,11 @@ import { HOME_CONTENT } from "@/lib/home-content"
 const { title, cta, productCount } = HOME_CONTENT.signature
 
 const listClassName =
-  "-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 lg:mx-0 lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible lg:px-0 lg:pb-0"
-const itemClassName = "w-4/5 shrink-0 snap-start sm:w-[45%] md:w-[31%] lg:w-auto"
+  "-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 lg:-mx-8 lg:scroll-px-8 lg:px-8 xl:mx-0 xl:grid xl:grid-cols-4 xl:gap-6 xl:overflow-visible xl:px-0 xl:pb-0"
+const itemClassName = "w-4/5 shrink-0 snap-start sm:w-[45%] md:w-[31%] xl:w-auto"
 
 const ctaClassName =
-  "text-sm leading-5 font-bold text-army uppercase underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-army"
+  "nav-underline text-sm leading-5 font-bold text-army uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-army"
 
 async function loadSignatureProducts(): Promise<Product[] | null> {
   try {
@@ -51,7 +51,10 @@ async function SignatureProducts() {
     <ul className={listClassName}>
       {products.map((product) => (
         <li key={product.id} className={itemClassName}>
-          <ProductCard product={product} sizes="(min-width: 1024px) 25vw, 80vw" />
+          <ProductCard
+            product={product}
+            sizes="(min-width: 1280px) 25vw, (min-width: 768px) 31vw, 80vw"
+          />
         </li>
       ))}
     </ul>
@@ -72,24 +75,29 @@ function SignatureProductsSkeleton() {
 
 export function SignatureSection() {
   return (
-    <section aria-labelledby="signature-title" className="px-4 py-12 lg:px-10 lg:py-20">
-      <div className="mb-6 flex items-center justify-between gap-6">
-        <PageHeading as="h2" id="signature-title">
-          {title}
-        </PageHeading>
-        <Link href={cta.href} className={`hidden lg:inline ${ctaClassName}`}>
+    <section
+      aria-labelledby="signature-title"
+      className="px-4 py-12 lg:px-8 lg:py-16 xl:px-10 xl:py-20"
+    >
+      <div className="reveal-on-scroll">
+        <div className="mb-6 flex items-center justify-between gap-6">
+          <PageHeading as="h2" id="signature-title">
+            {title}
+          </PageHeading>
+          <Link href={cta.href} className={`hidden lg:inline ${ctaClassName}`}>
+            {cta.label}
+          </Link>
+        </div>
+        <Suspense fallback={<SignatureProductsSkeleton />}>
+          <SignatureProducts />
+        </Suspense>
+        <Link
+          href={cta.href}
+          className="mt-6 flex h-12 items-center justify-center bg-army text-sm font-bold text-white uppercase transition-[background-color,transform] duration-200 hover:bg-army-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-army motion-safe:active:translate-y-px lg:hidden"
+        >
           {cta.label}
         </Link>
       </div>
-      <Suspense fallback={<SignatureProductsSkeleton />}>
-        <SignatureProducts />
-      </Suspense>
-      <Link
-        href={cta.href}
-        className="mt-6 flex h-12 items-center justify-center bg-army text-sm font-bold text-white uppercase transition-colors hover:bg-army-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-army lg:hidden"
-      >
-        {cta.label}
-      </Link>
     </section>
   )
 }

@@ -5,9 +5,24 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); entrie
 
 ## [Unreleased]
 
+### Added
+
+- Group Order and FAQ scroll smoothly to their sections. The motion is skipped when `prefers-reduced-motion` is set.
+- Motion for the animation bonus: pages fade in on navigation, the hero and quality photos drift in, home sections reveal on scroll, shop cards stagger in, the product gallery crossfades, nav underlines grow, and the cart count pops when an item is added. Cake photos zoom on hover with the same ease as the group-order image. On the home page the header stays fixed and picks up the army bar once the page scrolls. Motion is skipped when `prefers-reduced-motion` is set.
+
 ### Changed
 
 - Removed the shadcn `dark:` utilities and locked the document to `color-scheme: light`, so the OS dark theme no longer restyles buttons, fields, or the calendar.
+- Tablet (`lg`, 1024px) no longer uses the 1440px desktop frame. Signature cakes keep the horizontal scroll used on smaller screens, the footer stays at two columns, the shop stays at three, and the hero, group-order block and product gallery use intermediate sizes until `xl`.
+- Autofilled inputs no longer cover the paper background with the card colour. Chrome's autofill paint is clipped to the text so the field stays transparent.
+
+### Fixed
+
+- Raised the mobile menu button and the Add to cart button to a 44px tap target.
+
+### Documentation
+
+- The tablet requirement now covers 768px and the `lg` breakpoint (1024px). The desktop frame starts at `xl`.
 
 ## [Milestone 7] - 2026-12-02
 
