@@ -10,8 +10,11 @@ import { ProductPurchaseForm } from "@/components/catalog/product-purchase-form"
 import { TermsAndConditions } from "@/components/catalog/terms-and-conditions"
 import { getProductByHandle, getProducts } from "@/lib/api/products"
 
-/** The API allows ~3 requests per second; other products render on demand and are then cached. */
-const PRERENDERED_PRODUCT_COUNT = 4
+/**
+ * The API allows ~3 reads/second. Prerender only the Home signature cakes; every other
+ * product page renders on first request and is then cached (ISR via Cache Components).
+ */
+const PRERENDERED_PRODUCT_COUNT = 1
 
 export async function generateStaticParams() {
   const products = await getProducts()
