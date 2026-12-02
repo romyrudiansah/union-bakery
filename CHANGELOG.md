@@ -3,6 +3,12 @@
 All notable changes to this project are documented here.
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); entries are grouped by milestone.
 
+## [Unreleased]
+
+### Changed
+
+- Removed the shadcn `dark:` utilities and locked the document to `color-scheme: light`, so the OS dark theme no longer restyles buttons, fields, or the calendar.
+
 ## [Milestone 7] - 2026-12-02
 
 Branch: `feature/assessment-final-review`
