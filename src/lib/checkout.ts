@@ -1,5 +1,7 @@
 import "server-only"
 
+import { connection } from "next/server"
+
 import {
   actionFailure,
   actionSuccess,
@@ -27,7 +29,9 @@ function parsePendingCheckout(value: unknown): DeliveryData | null {
   return parsed.success ? parsed.data : null
 }
 
-export function readPendingCheckout(): Promise<DeliveryData | null> {
+export async function readPendingCheckout(): Promise<DeliveryData | null> {
+  // Delivery-date validation reads the current time, which Cache Components only allows at request time.
+  await connection()
   return getPendingCheckout(parsePendingCheckout)
 }
 

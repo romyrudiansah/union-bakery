@@ -1,6 +1,7 @@
 "use server"
 
 import { refresh } from "next/cache"
+import { connection } from "next/server"
 
 import { actionFailure, actionSuccess, type ActionResult } from "@/lib/action-result"
 import { completeCheckout, EMPTY_CART_MESSAGE, type CheckoutOutcome } from "@/lib/checkout"
@@ -12,6 +13,8 @@ import { deliverySchema, type DeliveryInput } from "@/lib/validation"
  * httpOnly cookie so the checkout completes automatically right after login or registration.
  */
 export async function checkoutAction(input: DeliveryInput): Promise<ActionResult<CheckoutOutcome>> {
+  // Delivery-date validation reads the current time, which Cache Components only allows at request time.
+  await connection()
   const parsed = deliverySchema.safeParse(input)
   if (!parsed.success) {
     return actionFailure("Please complete the delivery details.")
