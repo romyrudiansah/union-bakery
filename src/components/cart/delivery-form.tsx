@@ -6,6 +6,8 @@ import { useState, useTransition, type FormEvent } from "react"
 import { toast } from "sonner"
 
 import { checkoutAction } from "@/actions/checkout"
+import { DrawerFooter, drawerActionClassName } from "@/components/cart/drawer-footer"
+import { fieldLabelClassName, underlineFieldClassName } from "@/components/common/field-styles"
 import { Button } from "@/components/ui/button"
 import { Calendar } from "@/components/ui/calendar"
 import { Input } from "@/components/ui/input"
@@ -25,19 +27,25 @@ import {
   formatDeliveryDate,
   getTodayIsoDate,
 } from "@/lib/delivery"
-import { formatPrice } from "@/lib/format"
+import { cn } from "@/lib/utils"
 import { deliverySchema, type DeliveryInput } from "@/lib/validation"
 
 type DeliveryFormProps = {
-  subtotal: number
-  currencyCode: string
   onCompleted: () => void
 }
 
 type DeliveryErrors = Partial<Record<keyof DeliveryInput, string>>
 
-const fieldClassName =
-  "h-11 w-full border border-input bg-white px-3 text-sm focus-visible:border-army focus-visible:ring-2 focus-visible:ring-army/30"
+const PHONE_HINT_ID = "delivery-phone-hint"
+
+const calendarClassNames = {
+  caption_label: "text-sm font-bold select-none",
+  today: "bg-brown/20 text-raisin data-[selected=true]:bg-transparent",
+  weekday: "flex-1 text-xs font-normal text-muted-foreground select-none",
+}
+
+const selectItemClassName =
+  "py-2 pl-3 text-sm data-[state=checked]:bg-brown data-[state=checked]:text-white data-[state=checked]:focus:bg-brown data-[state=checked]:focus:text-white data-[state=checked]:focus:**:text-white"
 
 function isoToLocalDate(isoDate: string): Date {
   const [year, month, day] = isoDate.split("-").map(Number)
@@ -50,7 +58,16 @@ function localDateToIso(date: Date): string {
   return `${date.getFullYear()}-${month}-${day}`
 }
 
-export function DeliveryForm({ subtotal, currencyCode, onCompleted }: DeliveryFormProps) {
+function FieldError({ id, message }: { id: string; message?: string }) {
+  if (!message) return null
+  return (
+    <p id={id} className="text-xs leading-4 text-destructive">
+      {message}
+    </p>
+  )
+}
+
+export function DeliveryForm({ onCompleted }: DeliveryFormProps) {
   const router = useRouter()
   const [deliveryDate, setDeliveryDate] = useState("")
   const [deliveryTime, setDeliveryTime] = useState("")
@@ -95,10 +112,10 @@ export function DeliveryForm({ subtotal, currencyCode, onCompleted }: DeliveryFo
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="flex flex-1 flex-col">
-      <div className="flex flex-1 flex-col gap-6 overflow-y-auto px-6 py-6">
-        <div className="flex flex-col gap-2">
-          <Label htmlFor="delivery-date" className="text-xs font-semibold uppercase">
+    <form onSubmit={handleSubmit} noValidate className="flex flex-1 flex-col overflow-hidden">
+      <div className="flex flex-col gap-6 overflow-y-auto px-4 pt-2 pb-4 lg:px-5">
+        <div className="flex flex-col gap-1">
+          <Label htmlFor="delivery-date" className={fieldLabelClassName}>
             Delivery date
           </Label>
           <Popover open={calendarOpen} onOpenChange={setCalendarOpen}>
@@ -108,17 +125,22 @@ export function DeliveryForm({ subtotal, currencyCode, onCompleted }: DeliveryFo
                 type="button"
                 data-invalid={errors.deliveryDate ? true : undefined}
                 aria-describedby={errors.deliveryDate ? "delivery-date-error" : undefined}
-                className={`${fieldClassName} flex items-center justify-between text-left data-invalid:border-destructive`}
+                className={cn(
+                  underlineFieldClassName,
+                  "flex items-center justify-between text-left",
+                )}
               >
                 <span className={deliveryDate ? "" : "text-muted-foreground"}>
-                  {deliveryDate ? formatDeliveryDate(deliveryDate) : "Choose a date"}
+                  {deliveryDate ? formatDeliveryDate(deliveryDate) : "Pick a date"}
                 </span>
-                <CalendarIcon className="size-4" aria-hidden="true" />
+                <CalendarIcon className="size-4 text-raisin" aria-hidden="true" />
               </button>
             </PopoverTrigger>
-            <PopoverContent align="start" className="w-auto p-0">
+            <PopoverContent align="start" className="w-auto bg-white p-0">
               <Calendar
                 mode="single"
+                className="bg-white p-3 [--cell-size:--spacing(9)]"
+                classNames={calendarClassNames}
                 selected={deliveryDate ? isoToLocalDate(deliveryDate) : undefined}
                 onSelect={(date) => {
                   if (!date) return
@@ -131,15 +153,11 @@ export function DeliveryForm({ subtotal, currencyCode, onCompleted }: DeliveryFo
               />
             </PopoverContent>
           </Popover>
-          {errors.deliveryDate ? (
-            <p id="delivery-date-error" className="text-xs text-destructive">
-              {errors.deliveryDate}
-            </p>
-          ) : null}
+          <FieldError id="delivery-date-error" message={errors.deliveryDate} />
         </div>
 
-        <div className="flex flex-col gap-2">
-          <Label htmlFor="delivery-time" className="text-xs font-semibold uppercase">
+        <div className="flex flex-col gap-1">
+          <Label htmlFor="delivery-time" className={fieldLabelClassName}>
             Delivery time
           </Label>
           <Select value={deliveryTime} onValueChange={setDeliveryTime}>
@@ -147,27 +165,26 @@ export function DeliveryForm({ subtotal, currencyCode, onCompleted }: DeliveryFo
               id="delivery-time"
               aria-invalid={errors.deliveryTime ? true : undefined}
               aria-describedby={errors.deliveryTime ? "delivery-time-error" : undefined}
-              className={`${fieldClassName} data-[size=default]:h-11`}
+              className={cn(
+                underlineFieldClassName,
+                "pr-0 pl-0 data-[size=default]:h-11 [&_svg]:text-raisin",
+              )}
             >
-              <SelectValue placeholder="Choose a time slot" />
+              <SelectValue placeholder="Choose a time" />
             </SelectTrigger>
-            <SelectContent position="popper">
+            <SelectContent position="popper" className="rounded-none bg-white">
               {DELIVERY_TIME_SLOTS.map((slot) => (
-                <SelectItem key={slot} value={slot}>
+                <SelectItem key={slot} value={slot} className={selectItemClassName}>
                   {slot}
                 </SelectItem>
               ))}
             </SelectContent>
           </Select>
-          {errors.deliveryTime ? (
-            <p id="delivery-time-error" className="text-xs text-destructive">
-              {errors.deliveryTime}
-            </p>
-          ) : null}
+          <FieldError id="delivery-time-error" message={errors.deliveryTime} />
         </div>
 
-        <div className="flex flex-col gap-2">
-          <Label htmlFor="delivery-phone" className="text-xs font-semibold uppercase">
+        <div className="flex flex-col gap-1">
+          <Label htmlFor="delivery-phone" className={fieldLabelClassName}>
             Phone number
           </Label>
           <Input
@@ -175,39 +192,27 @@ export function DeliveryForm({ subtotal, currencyCode, onCompleted }: DeliveryFo
             type="tel"
             inputMode="tel"
             autoComplete="tel"
-            placeholder="0812xxxxxxxx"
+            placeholder="Input phone number"
             value={phone}
             onChange={(event) => setPhone(event.target.value)}
             aria-invalid={errors.phone ? true : undefined}
-            aria-describedby={errors.phone ? "delivery-phone-error" : undefined}
-            className={fieldClassName}
+            aria-describedby={
+              errors.phone ? `delivery-phone-error ${PHONE_HINT_ID}` : PHONE_HINT_ID
+            }
+            className={underlineFieldClassName}
           />
-          {errors.phone ? (
-            <p id="delivery-phone-error" className="text-xs text-destructive">
-              {errors.phone}
-            </p>
-          ) : null}
+          <FieldError id="delivery-phone-error" message={errors.phone} />
+          <p id={PHONE_HINT_ID} className="mt-1 text-xs leading-4 text-raisin/80">
+            Enter your phone number or your U+Rewards phone number to earn U+ points on this order.
+          </p>
         </div>
-
-        <p className="text-xs leading-4 text-muted-foreground">
-          Please allow up to 2 hours for preparation before dispatch. Delivery fees are confirmed by
-          our team after checkout.
-        </p>
       </div>
 
-      <div className="flex flex-col gap-3 border-t border-raisin/10 px-6 py-4">
-        <div className="flex items-center justify-between text-sm font-semibold uppercase">
-          <span>Subtotal</span>
-          <span>{formatPrice(subtotal, currencyCode)}</span>
-        </div>
-        <Button
-          type="submit"
-          disabled={isPending}
-          className="h-11 w-full text-xs font-bold tracking-wide uppercase"
-        >
-          {isPending ? "Placing order…" : "Checkout"}
+      <DrawerFooter className="lg:mt-0 lg:pt-0">
+        <Button type="submit" disabled={isPending} className={drawerActionClassName}>
+          {isPending ? "Placing order…" : "Proceed to checkout"}
         </Button>
-      </div>
+      </DrawerFooter>
     </form>
   )
 }

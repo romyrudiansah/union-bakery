@@ -15,7 +15,7 @@ type QuantityStepperProps = {
 }
 
 const stepButtonClassName =
-  "inline-flex size-6 items-center justify-center rounded-full border border-raisin/60 text-raisin transition-colors hover:bg-raisin hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-army disabled:pointer-events-none disabled:opacity-30"
+  "relative inline-flex size-6 items-center justify-center rounded-full border border-army text-army transition-colors after:absolute after:-inset-2.5 after:content-[''] hover:bg-army hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-army disabled:pointer-events-none disabled:border-raisin/30 disabled:text-raisin/30"
 
 export function QuantityStepper({
   value,
@@ -37,7 +37,7 @@ export function QuantityStepper({
       >
         <MinusIcon className="size-3.5" aria-hidden="true" />
       </button>
-      <output aria-live="polite" className="min-w-4 text-center text-sm font-semibold tabular-nums">
+      <output aria-live="polite" className="min-w-4 text-center font-display text-base leading-5">
         {value}
       </output>
       <button

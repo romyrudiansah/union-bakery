@@ -7,7 +7,7 @@ import type { ReactNode } from "react"
 import { Logo } from "@/components/layout/logo"
 import { MobileNav } from "@/components/layout/mobile-nav"
 import { navItemClassName } from "@/components/layout/nav-styles"
-import { PRIMARY_NAV } from "@/lib/navigation"
+import { AUTH_ROUTES, PRIMARY_NAV } from "@/lib/navigation"
 import { cn } from "@/lib/utils"
 
 type SiteHeaderProps = {
@@ -15,8 +15,18 @@ type SiteHeaderProps = {
   accountSlot: ReactNode
 }
 
+function AuthHeader() {
+  return (
+    <header className="flex h-14 items-center justify-center px-4 lg:h-18">
+      <Logo tone="army" />
+    </header>
+  )
+}
+
 export function SiteHeader({ cartSlot, accountSlot }: SiteHeaderProps) {
   const pathname = usePathname()
+  if (AUTH_ROUTES.includes(pathname)) return <AuthHeader />
+
   const isOverlay = pathname === "/"
 
   return (
@@ -53,7 +63,7 @@ export function SiteHeader({ cartSlot, accountSlot }: SiteHeaderProps) {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-4 lg:hidden">
+        <div className="flex items-center gap-2 lg:hidden">
           {cartSlot}
           <MobileNav accountSlot={accountSlot} />
         </div>

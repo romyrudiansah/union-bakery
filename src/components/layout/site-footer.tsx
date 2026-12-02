@@ -1,17 +1,18 @@
 import Link from "next/link"
 import type { ReactNode } from "react"
 
-import { FOOTER_NAV, type NavLink } from "@/lib/navigation"
+import { FOOTER_CONTACT_ID, FOOTER_NAV, type NavLink } from "@/lib/navigation"
 
 type FooterColumnProps = {
   title: string
+  id?: string
   children: ReactNode
 }
 
-function FooterColumn({ title, children }: FooterColumnProps) {
+function FooterColumn({ title, id, children }: FooterColumnProps) {
   return (
-    <div className="flex flex-col gap-4">
-      <h2 className="text-xs leading-4 font-medium uppercase opacity-60">{title}</h2>
+    <div id={id} className="flex scroll-mt-20 flex-col gap-4">
+      <h2 className="text-xs leading-4 font-medium text-white/70 uppercase">{title}</h2>
       {children}
     </div>
   )
@@ -31,7 +32,7 @@ function FooterLinks({ links }: { links: readonly NavLink[] }) {
 
 function FooterLink({ link }: { link: NavLink }) {
   const className =
-    "text-sm leading-5 font-bold uppercase hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+    "text-sm leading-5 font-bold uppercase underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
 
   if (link.external) {
     return (
@@ -65,7 +66,7 @@ export function SiteFooter() {
           <FooterLinks links={FOOTER_NAV.brand} />
         </FooterColumn>
 
-        <FooterColumn title="Get in touch">
+        <FooterColumn title="Get in touch" id={FOOTER_CONTACT_ID}>
           <ul className="flex flex-col gap-2">
             {FOOTER_NAV.contact.map((item) => (
               <li key={item.href} className="flex items-baseline gap-1">
@@ -85,7 +86,7 @@ export function SiteFooter() {
         </FooterColumn>
       </div>
 
-      <div className="flex flex-col gap-1 border-t border-white/20 px-4 py-4 text-xs leading-4 font-medium opacity-70 sm:flex-row sm:gap-4 lg:px-10">
+      <div className="flex flex-col gap-1 border-t border-white/20 px-4 py-4 text-xs leading-4 font-medium text-white/70 sm:flex-row sm:gap-4 lg:px-10">
         <p>© 2024 The Union Group. All rights reserved.</p>
         <p>Site by Antikode.</p>
       </div>

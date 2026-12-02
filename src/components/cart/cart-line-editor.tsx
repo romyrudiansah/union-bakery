@@ -4,7 +4,9 @@ import { useState, useTransition, type FormEvent } from "react"
 import { toast } from "sonner"
 
 import { updateCartLineAction } from "@/actions/cart"
+import { DrawerFooter, drawerActionClassName } from "@/components/cart/drawer-footer"
 import { OptionalMessageField } from "@/components/catalog/optional-message-field"
+import { Price } from "@/components/catalog/price"
 import { QuantityStepper } from "@/components/catalog/quantity-stepper"
 import { Button } from "@/components/ui/button"
 import type { CartLineView } from "@/lib/cart"
@@ -42,15 +44,12 @@ export function CartLineEditor({ line, onDone }: CartLineEditorProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-1 flex-col">
-      <div className="flex flex-1 flex-col gap-6 overflow-y-auto px-6 py-6">
-        <div>
-          <p className="text-base leading-6 font-bold uppercase">{line.productTitle}</p>
-          {line.sizeLabel ? (
-            <p className="text-xs text-muted-foreground">Size: {line.sizeLabel}</p>
-          ) : null}
-        </div>
-        <div className="border-b border-dashed border-raisin/30 pb-6">
+    <form onSubmit={handleSubmit} className="flex flex-1 flex-col overflow-hidden">
+      <div className="flex flex-col overflow-y-auto px-4 lg:px-5">
+        {line.sizeLabel ? (
+          <p className="pb-4 text-xs leading-4 text-muted-foreground">Size: {line.sizeLabel}</p>
+        ) : null}
+        <div className="border-t border-raisin/30 py-4">
           <OptionalMessageField
             label="Add cake wording"
             maxLength={CAKE_WORDING_MAX}
@@ -61,7 +60,7 @@ export function CartLineEditor({ line, onDone }: CartLineEditorProps) {
             placeholder="e.g. Happy Birthday, Sarah!"
           />
         </div>
-        <div className="border-b border-raisin/15 pb-6">
+        <div className="border-t border-dashed border-raisin/30 py-4">
           <OptionalMessageField
             label="Add greeting card"
             maxLength={GREETING_CARD_MAX}
@@ -73,28 +72,27 @@ export function CartLineEditor({ line, onDone }: CartLineEditorProps) {
             multiline
           />
         </div>
-        <div className="flex flex-col gap-2">
-          <span className="text-[10px] leading-3 font-medium tracking-wide text-muted-foreground uppercase">
-            Quantity
-          </span>
+        <div className="flex items-center justify-between gap-4 border-t border-raisin/30 py-4">
           <QuantityStepper
             value={quantity}
             onChange={setQuantity}
             min={QUANTITY_MIN}
             max={QUANTITY_MAX}
             disabled={isPending}
+            label={`Quantity for ${line.productTitle}`}
+          />
+          <Price
+            amount={line.unitPrice * quantity}
+            currencyCode={line.currencyCode}
+            className="text-xl leading-6"
           />
         </div>
       </div>
-      <div className="border-t border-raisin/10 px-6 py-4">
-        <Button
-          type="submit"
-          disabled={isPending}
-          className="h-11 w-full text-xs font-bold tracking-wide uppercase"
-        >
+      <DrawerFooter className="lg:mt-0 lg:pt-0">
+        <Button type="submit" disabled={isPending} className={drawerActionClassName}>
           {isPending ? "Updating…" : "Update"}
         </Button>
-      </div>
+      </DrawerFooter>
     </form>
   )
 }

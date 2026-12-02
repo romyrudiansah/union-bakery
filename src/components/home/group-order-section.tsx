@@ -27,7 +27,7 @@ export function GroupOrderSection() {
           href={cta.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex h-10 w-fit items-center bg-army px-4 text-sm font-bold text-white uppercase hover:bg-army/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-army"
+          className="inline-flex h-10 w-fit items-center bg-army px-4 text-sm font-bold text-white uppercase transition-colors hover:bg-army-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-army"
         >
           {cta.label}
           <span className="sr-only"> about group orders on WhatsApp (opens in a new tab)</span>

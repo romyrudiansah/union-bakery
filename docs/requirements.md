@@ -54,7 +54,7 @@ Status values: `Planned`, `In Progress`, `Completed` (verified), `Blocked`.
 ## Assumptions
 
 - **Stock 0** — the API has no stock quantity field. A variant with `availableForSale: false` is treated as stock 0. Verified examples: `birthday-cake` size 20, `nutella-ferrero` size 20, `red-velvet-pie` size 26.
-- **Delivery time** is sent as the selected time-slot label (e.g. `"10:00 - 12:00"`); **delivery date** as `YYYY-MM-DD`.
+- **Delivery time** is sent as the selected time-slot label (the Figma slots `"11AM - 2PM"`, `"3PM - 5PM"`, `"6PM - 8PM"`); **delivery date** as `YYYY-MM-DD`.
 - After a successful checkout the cart cookie is cleared so the user starts with a new cart.
 - Cart lines are associated with the customer (`/update-cart-buyer-identity`) right before checkout.
 

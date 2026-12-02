@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest"
 
 import type { Cart } from "@/lib/api/types"
 
-import { toCartView } from "./cart"
+import { describeCartLine, toCartView } from "./cart"
 
 const cart: Cart = {
   id: "gid://shopify/Cart/abc?key=123",
@@ -58,5 +58,23 @@ describe("toCartView", () => {
       greetingCard: null,
     })
     expect(view.lines[1]).toMatchObject({ sizeLabel: null, available: false, image: null })
+  })
+})
+
+describe("describeCartLine", () => {
+  it("combines the size with the optional messages", () => {
+    expect(
+      describeCartLine({ sizeLabel: "20 cm", cakeWording: "Happy Birthday", greetingCard: null }),
+    ).toBe("20 cm with cake wording")
+    expect(
+      describeCartLine({ sizeLabel: "20 cm", cakeWording: "Hi", greetingCard: "Love you" }),
+    ).toBe("20 cm with cake wording & greeting card")
+  })
+
+  it("capitalises the summary when there is no size and is empty without details", () => {
+    expect(describeCartLine({ sizeLabel: null, cakeWording: null, greetingCard: "Hi" })).toBe(
+      "With greeting card",
+    )
+    expect(describeCartLine({ sizeLabel: null, cakeWording: null, greetingCard: null })).toBe("")
   })
 })

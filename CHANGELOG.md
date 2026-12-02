@@ -3,6 +3,46 @@
 All notable changes to this project are documented here.
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); entries are grouped by milestone.
 
+## [Milestone 4] - 2026-12-02
+
+Branch: `feature/assessment-ui`
+
+### Added
+
+- Logo-only header for `/login` and `/register` (army-green logo variant), matching the auth frames.
+- Password visibility toggle (`aria-pressed`) and a password rule hint on register.
+- Shared underlined field styles for login, register and delivery details.
+- `describeCartLine` summary ("20 cm with cake wording & greeting card") for cart lines.
+- Component tests for the cart drawer (empty state, view switching, `Escape` and focus return, axe), the delivery form (linked errors, no checkout on invalid input, axe) and the password field; unit tests for `describeCartLine`.
+
+### Changed
+
+- Cart drawer follows the Figma frames: "Cart" title with the prices note, `1x` quantity, Edit/Remove text buttons, dashed separators, white subtotal footer and a "Choose delivery time" button; full screen on mobile, 382 px on desktop, textured paper background and a full slide-in transition.
+- Edit cart view: product title heading, "Back" button, quantity stepper with the live line price and an "Update" button (inline on desktop, pinned to the bottom on mobile).
+- Delivery details: underlined date / time / phone fields, Figma time slots (11AM - 2PM, 3PM - 5PM, 6PM - 8PM), today/selected calendar styling, brown selected time option, U+Rewards phone hint and a "Proceed to checkout" button.
+- Login and register pages use stacked white cards with the Figma copy; register asks for email and password before first and last name.
+- Quantity stepper uses army-green circular buttons with 44 px touch targets and the display font for the value.
+- Default button hover darkens to army-dark instead of fading to 80 % opacity.
+- Shop grid has 3 columns on tablet; the home carousel shows 80 % wide cards on mobile; the PDP size picker uses 2 columns on mobile and the gallery is 4:3 on tablet.
+- Navigation and footer links underline on hover; mobile menu and cart buttons have larger tap targets.
+- Account and not-found pages use the shared button styles; the not-found title is the page `h1`.
+- Animations and transitions are disabled when `prefers-reduced-motion: reduce` is set.
+
+### Fixed
+
+- The cart drawer did not return focus to the control that opened it after closing.
+- The FAQ link pointed to a missing `/#faq` section; it now jumps to the footer contact details.
+- Mobile menu links had no visible focus style.
+
+### Removed
+
+- Inline quantity stepper in the cart list (quantity is edited in the edit view, as in the design).
+
+### Documentation
+
+- README: M4 status, UI & accessibility architecture notes, updated delivery-slot, cart quantity, auth-frame and FAQ assumptions; M4 marked completed.
+- Requirements: delivery time examples use the Figma slots.
+
 ## [Milestone 3] - 2026-12-01
 
 Branch: `feature/assessment-cart-auth`

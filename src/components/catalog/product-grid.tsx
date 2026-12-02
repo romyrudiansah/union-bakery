@@ -2,7 +2,8 @@ import { ProductCard, ProductCardSkeleton } from "@/components/catalog/product-c
 import type { Product } from "@/lib/catalog"
 import { cn } from "@/lib/utils"
 
-const gridClassName = "grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4 lg:gap-x-6 lg:gap-y-10"
+const gridClassName =
+  "grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 md:gap-x-6 lg:grid-cols-4 lg:gap-y-10"
 
 type ProductGridProps = {
   products: Product[]

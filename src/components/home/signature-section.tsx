@@ -12,7 +12,7 @@ const { title, cta, productCount } = HOME_CONTENT.signature
 
 const listClassName =
   "-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 lg:mx-0 lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible lg:px-0 lg:pb-0"
-const itemClassName = "w-[70%] shrink-0 snap-start sm:w-[45%] lg:w-auto"
+const itemClassName = "w-4/5 shrink-0 snap-start sm:w-[45%] md:w-[31%] lg:w-auto"
 
 const ctaClassName =
   "text-sm leading-5 font-bold text-army uppercase underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-army"
@@ -51,7 +51,7 @@ async function SignatureProducts() {
     <ul className={listClassName}>
       {products.map((product) => (
         <li key={product.id} className={itemClassName}>
-          <ProductCard product={product} sizes="(min-width: 1024px) 25vw, 70vw" />
+          <ProductCard product={product} sizes="(min-width: 1024px) 25vw, 80vw" />
         </li>
       ))}
     </ul>
@@ -86,7 +86,7 @@ export function SignatureSection() {
       </Suspense>
       <Link
         href={cta.href}
-        className="mt-6 flex h-10 items-center justify-center bg-army text-xs font-bold tracking-wide text-white uppercase hover:bg-army/90 lg:hidden"
+        className="mt-6 flex h-12 items-center justify-center bg-army text-sm font-bold text-white uppercase transition-colors hover:bg-army-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-army lg:hidden"
       >
         {cta.label}
       </Link>

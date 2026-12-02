@@ -25,7 +25,7 @@ export function ProductGallery({ images, title }: ProductGalleryProps) {
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="relative aspect-square w-full overflow-hidden bg-muted lg:aspect-auto lg:h-[calc(100svh-7.5rem)] lg:min-h-[480px]">
+      <div className="relative aspect-square w-full overflow-hidden bg-muted md:aspect-[4/3] lg:aspect-auto lg:h-[calc(100svh-7.5rem)] lg:min-h-[480px]">
         <Image
           key={active.url}
           src={active.url}
@@ -46,7 +46,7 @@ export function ProductGallery({ images, title }: ProductGalleryProps) {
                 aria-label={`Show image ${index + 1} of ${images.length}`}
                 aria-pressed={index === activeIndex}
                 className={cn(
-                  "relative block size-16 overflow-hidden border-2 border-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-army",
+                  "relative block size-16 overflow-hidden border-2 border-transparent transition-colors hover:border-army/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-army",
                   index === activeIndex && "border-army",
                 )}
               >

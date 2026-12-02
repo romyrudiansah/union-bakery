@@ -4,11 +4,17 @@ export type NavLink = {
   external?: boolean
 }
 
+/** The brief has no FAQ content, so the FAQ link jumps to the footer contact details. */
+export const FOOTER_CONTACT_ID = "get-in-touch"
+
 export const PRIMARY_NAV: readonly NavLink[] = [
   { label: "Shop", href: "/shop" },
   { label: "Group Order", href: "/#group-order" },
-  { label: "FAQ", href: "/#faq" },
+  { label: "FAQ", href: `#${FOOTER_CONTACT_ID}` },
 ]
+
+/** Routes rendered with the logo-only header from the Login/Register frames. */
+export const AUTH_ROUTES: readonly string[] = ["/login", "/register"]
 
 export const FOOTER_NAV = {
   brand: PRIMARY_NAV,

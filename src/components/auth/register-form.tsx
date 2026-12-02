@@ -5,10 +5,17 @@ import { useTransition } from "react"
 import { useForm } from "react-hook-form"
 
 import { registerAction } from "@/actions/auth"
+import { authSubmitClassName } from "@/components/auth/auth-card"
 import { FormField } from "@/components/auth/form-field"
+import { PasswordField } from "@/components/auth/password-field"
 import { useAuthOutcome } from "@/components/auth/use-auth-outcome"
 import { Button } from "@/components/ui/button"
-import { registerSchema, type RegisterFormValues } from "@/lib/validation"
+import {
+  PASSWORD_MAX,
+  PASSWORD_MIN,
+  registerSchema,
+  type RegisterFormValues,
+} from "@/lib/validation"
 
 const API_FIELD_TO_FORM: Record<string, keyof RegisterFormValues> = {
   email: "email",
@@ -46,7 +53,7 @@ export function RegisterForm() {
   })
 
   return (
-    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
+    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5">
       {errors.root?.message ? (
         <p
           role="alert"
@@ -55,11 +62,30 @@ export function RegisterForm() {
           {errors.root.message}
         </p>
       ) : null}
-      <div className="grid gap-4 sm:grid-cols-2">
+      <FormField
+        id="register-email"
+        label="Email"
+        type="email"
+        autoComplete="email"
+        placeholder="Enter email"
+        error={errors.email?.message}
+        {...register("email")}
+      />
+      <PasswordField
+        id="register-password"
+        label="Create password"
+        autoComplete="new-password"
+        placeholder="Enter password"
+        hint={`Password must contain ${PASSWORD_MIN}–${PASSWORD_MAX} characters.`}
+        error={errors.password?.message}
+        {...register("password")}
+      />
+      <div className="grid gap-5 sm:grid-cols-2 sm:gap-6">
         <FormField
           id="register-first-name"
           label="First name"
           autoComplete="given-name"
+          placeholder="Enter first name"
           error={errors.firstName?.message}
           {...register("firstName")}
         />
@@ -67,31 +93,12 @@ export function RegisterForm() {
           id="register-last-name"
           label="Last name"
           autoComplete="family-name"
+          placeholder="Enter last name"
           error={errors.lastName?.message}
           {...register("lastName")}
         />
       </div>
-      <FormField
-        id="register-email"
-        label="Email"
-        type="email"
-        autoComplete="email"
-        error={errors.email?.message}
-        {...register("email")}
-      />
-      <FormField
-        id="register-password"
-        label="Password"
-        type="password"
-        autoComplete="new-password"
-        error={errors.password?.message}
-        {...register("password")}
-      />
-      <Button
-        type="submit"
-        disabled={isPending}
-        className="mt-2 h-11 w-full text-xs font-bold tracking-wide uppercase"
-      >
+      <Button type="submit" disabled={isPending} className={authSubmitClassName}>
         {isPending ? "Creating account…" : "Register"}
       </Button>
     </form>
