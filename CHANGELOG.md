@@ -20,6 +20,7 @@ Branch: `feature/assessment-verification`
 ### Changed
 
 - `docs/requirements.md` statuses and paths updated to match the verified implementation (`/shop/[handle]`, `src/lib/home-content.ts`).
+- Home hero, quality and group-order images now use local Figma exports in `public/home/` instead of Shopify CDN stand-ins.
 
 ## [Milestone 5] - 2026-12-02
 

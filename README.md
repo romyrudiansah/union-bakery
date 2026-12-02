@@ -159,7 +159,7 @@ The cart specs remove every line they add at the end of a successful run. Each P
 ## Assumptions & Known Limitations
 
 - **Prices in thousands.** Following the design, catalog prices are shown in thousands of rupiah (`850` = Rp 850.000) with an explanatory note; screen readers get the full amount.
-- **Home imagery.** Marketing copy on Home follows the Figma frames (brief R1). The hero / quality / group-order photos still use store CDN stand-ins while Figma asset export is blocked (MCP rate limit / browser session not signed in). Catalog product data is never invented: only API fields are shown.
+- **Home imagery.** Marketing copy on Home follows the Figma frames (brief R1). Hero, quality and group-order photos are local exports from the Figma file (`public/home/`). Catalog product data is never invented: only API fields are shown.
 - **Badges.** "Best seller" / "Seasonal" badges in the design are not provided by the API and are therefore not shown.
 - **Out of stock.** A variant is out of stock when `availableForSale` is `false`; it stays selectable (to show it is sold out) but Add to Cart is disabled.
 - **Unknown product URLs** render the not-found UI; because the product page streams inside a Suspense boundary, the HTTP status is 200 rather than 404.
