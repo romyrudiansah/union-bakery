@@ -13,6 +13,8 @@ export default defineConfig({
   reporter: [["list"], ["html", { open: "never" }]],
   use: {
     baseURL,
+    // Delivery dates are validated in the bakery's time zone.
+    timezoneId: "Asia/Jakarta",
     trace: "retain-on-failure",
   },
   projects: [

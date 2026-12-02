@@ -1,13 +1,13 @@
 "use client"
 
 import { XIcon } from "lucide-react"
+import dynamic from "next/dynamic"
 import Link from "next/link"
 import { useRef } from "react"
 
 import { useCartDrawer } from "@/components/cart/cart-drawer-provider"
 import { CartLineEditor } from "@/components/cart/cart-line-editor"
 import { CartLineItem } from "@/components/cart/cart-line-item"
-import { DeliveryForm } from "@/components/cart/delivery-form"
 import { DrawerFooter, drawerActionClassName } from "@/components/cart/drawer-footer"
 import { PriceNote } from "@/components/catalog/page-heading"
 import { Price } from "@/components/catalog/price"
@@ -24,6 +24,18 @@ import type { CartView } from "@/lib/cart"
 type CartDrawerProps = {
   cart: CartView | null
 }
+
+// The calendar and select widgets are only needed once a visitor reaches the delivery step.
+const DeliveryForm = dynamic(
+  async () => (await import("@/components/cart/delivery-form")).DeliveryForm,
+  {
+    loading: () => (
+      <p role="status" className="px-4 py-6 text-sm text-muted-foreground lg:px-5">
+        Loading delivery options…
+      </p>
+    ),
+  },
+)
 
 const textButtonClassName =
   "inline-flex min-h-6 items-center text-sm leading-5 font-medium text-army uppercase underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-army"
