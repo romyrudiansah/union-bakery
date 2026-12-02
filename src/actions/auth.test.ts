@@ -19,7 +19,7 @@ vi.mock("@/lib/api/cart", () => cartApi)
 vi.mock("@/lib/checkout", () => checkoutService)
 vi.mock("@/lib/session", () => session)
 
-const { loginAction } = await import("./auth")
+const { loginAction, logoutAction, registerAction } = await import("./auth")
 const { ApiError } = await import("@/lib/api/errors")
 
 const credentials = { email: "Jane@Example.com", password: "secret" }
@@ -83,5 +83,110 @@ describe("loginAction", () => {
 
     expect(result.ok).toBe(false)
     expect(session.setAuthToken).not.toHaveBeenCalled()
+  })
+
+  it("links an anonymous cart without failing the login when linking fails", async () => {
+    checkoutService.readPendingCheckout.mockResolvedValue(null)
+    session.getCartId.mockResolvedValue("cart-1")
+    cartApi.updateCartBuyerIdentity.mockRejectedValue(new Error("network"))
+
+    const result = await loginAction(credentials)
+
+    expect(cartApi.updateCartBuyerIdentity).toHaveBeenCalledWith("cart-1", "token-1")
+    expect(result).toEqual({ ok: true, data: { checkout: { status: "none" } } })
+  })
+
+  it("asks to log in again when the resumed checkout reports an expired session", async () => {
+    checkoutService.readPendingCheckout.mockResolvedValue(pendingDelivery)
+    checkoutService.completeCheckout.mockResolvedValue({
+      ok: true,
+      data: { status: "requires-auth" },
+    })
+
+    const result = await loginAction(credentials)
+
+    expect(result).toEqual({
+      ok: true,
+      data: {
+        checkout: { status: "failed", error: "Your session expired. Please log in again." },
+      },
+    })
+  })
+
+  it("rejects malformed credentials before calling the API", async () => {
+    const result = await loginAction({ email: "not-an-email", password: "" })
+
+    expect(result.ok).toBe(false)
+    expect(authApi.login).not.toHaveBeenCalled()
+  })
+})
+
+describe("registerAction", () => {
+  const values = {
+    firstName: " Jane ",
+    lastName: "Doe",
+    email: "jane@example.com",
+    password: "secret1",
+  }
+
+  beforeEach(() => {
+    vi.clearAllMocks()
+    authApi.register.mockResolvedValue({
+      accessToken: "token-2",
+      expiresAt: "2099-01-01T00:00:00Z",
+    })
+  })
+
+  it("signs the new customer in and resumes a pending checkout", async () => {
+    checkoutService.readPendingCheckout.mockResolvedValue(pendingDelivery)
+    checkoutService.completeCheckout.mockResolvedValue({
+      ok: true,
+      data: { status: "completed", message: "Checkout has successfully!" },
+    })
+
+    const result = await registerAction(values)
+
+    expect(authApi.register).toHaveBeenCalledWith({ ...values, firstName: "Jane" })
+    expect(session.setAuthToken).toHaveBeenCalledWith("token-2", "2099-01-01T00:00:00Z")
+    expect(checkoutService.completeCheckout).toHaveBeenCalledWith("token-2", pendingDelivery)
+    expect(result).toMatchObject({ ok: true, data: { checkout: { status: "completed" } } })
+  })
+
+  it("surfaces field errors when the email is already registered", async () => {
+    authApi.register.mockRejectedValue(
+      new ApiError({
+        status: 400,
+        code: 4,
+        message: "Email has already been taken",
+        fieldErrors: { email: "Email has already been taken" },
+      }),
+    )
+
+    const result = await registerAction(values)
+
+    expect(result).toEqual({
+      ok: false,
+      error: "This email is already registered. Try logging in instead.",
+      fieldErrors: { email: "Email has already been taken" },
+    })
+  })
+
+  it("rejects a short password before calling the API", async () => {
+    const result = await registerAction({ ...values, password: "123" })
+
+    expect(result.ok).toBe(false)
+    expect(authApi.register).not.toHaveBeenCalled()
+  })
+})
+
+describe("logoutAction", () => {
+  it("clears the token and any pending checkout", async () => {
+    vi.clearAllMocks()
+
+    const result = await logoutAction()
+
+    expect(session.clearAuthToken).toHaveBeenCalled()
+    expect(session.clearPendingCheckout).toHaveBeenCalled()
+    expect(result).toEqual({ ok: true, data: undefined })
   })
 })

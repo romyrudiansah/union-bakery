@@ -3,6 +3,27 @@
 All notable changes to this project are documented here.
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); entries are grouped by milestone.
 
+## [Milestone 5] - 2026-12-02
+
+Branch: `feature/assessment-testing`
+
+### Added
+
+- Playwright end-to-end specs against the real API (`tests/e2e/`): home/shop/product/navigation/404 smoke tests, sold-out size on the product page, guest cart flow (add with cake wording, edit quantity, remove), guest checkout redirect to `/login?next=checkout` with saved delivery details, and an authenticated checkout-resume spec that is skipped unless `E2E_EMAIL` / `E2E_PASSWORD` are set.
+- axe (WCAG 2.0/2.1 A + AA) scans on home, shop, product, login, register, the not-found page and the open cart drawer (cart and delivery views); specs also fail on browser console errors.
+- QA spec checking horizontal overflow at 360/768/1024/1280/1440 px on the main routes, the preloaded hero image and `sizes` on every responsive image.
+- Unit tests for the cart Server Actions, `completeCheckout` / pending-checkout parsing, session cookie options, the current-cart loader, register and logout, and login edge cases (best-effort cart linking, expired session during resume, invalid input).
+- Component tests for the header cart button, cart line item, cart line editor and the login form outcomes (account redirect, completed order, failed resume reopening the delivery step).
+
+### Changed
+
+- The delivery form (calendar, time select, `date-fns`) is lazy-loaded when the delivery step opens; JavaScript transferred on first load dropped from about 262 KB to 222 KB (compressed) on home and shop.
+- Playwright runs in the `Asia/Jakarta` time zone so delivery dates match the server-side validation.
+
+### Fixed
+
+- `pnpm build` could fail with `429 Too Many Requests` while prerendering product pages, because parallel workers exceeded the API read limit. Static generation now runs in one worker with low concurrency and retries a failed page.
+
 ## [Milestone 4] - 2026-12-02
 
 Branch: `feature/assessment-ui`

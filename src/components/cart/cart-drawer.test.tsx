@@ -89,6 +89,9 @@ describe("CartDrawer", () => {
     await user.click(screen.getByRole("button", { name: "Back" }))
     await user.click(screen.getByRole("button", { name: "Choose delivery time" }))
     expect(screen.getByRole("dialog", { name: "Delivery details" })).toBeInTheDocument()
-    expect(screen.getByRole("button", { name: "Proceed to checkout" })).toBeEnabled()
+    expect(screen.getByRole("status")).toHaveTextContent("Loading delivery options…")
+    expect(
+      await screen.findByRole("button", { name: "Proceed to checkout" }, { timeout: 10_000 }),
+    ).toBeEnabled()
   })
 })
