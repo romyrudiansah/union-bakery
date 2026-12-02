@@ -23,6 +23,7 @@ Branch: `feature/assessment-testing`
 ### Fixed
 
 - `pnpm build` could fail with `429 Too Many Requests` while prerendering product pages, because parallel workers exceeded the API read limit. Static generation now runs in one worker with low concurrency and retries a failed page.
+- The server logged `blocking-prerender-current-time` because delivery-date validation read the current time before any request data. The checkout action and the pending-checkout reader now defer to request time with `connection()`.
 
 ## [Milestone 4] - 2026-12-02
 

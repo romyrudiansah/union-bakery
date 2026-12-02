@@ -10,6 +10,7 @@ const session = vi.hoisted(() => ({
 const checkoutService = vi.hoisted(() => ({ completeCheckout: vi.fn() }))
 
 vi.mock("next/cache", () => ({ refresh: vi.fn() }))
+vi.mock("next/server", () => ({ connection: vi.fn() }))
 vi.mock("@/lib/session", () => session)
 vi.mock("@/lib/checkout", () => ({
   ...checkoutService,

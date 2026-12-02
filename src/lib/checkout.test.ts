@@ -12,6 +12,7 @@ const session = vi.hoisted(() => ({
   setPendingCheckout: vi.fn(),
 }))
 
+vi.mock("next/server", () => ({ connection: vi.fn() }))
 vi.mock("@/lib/api/cart", () => cartApi)
 vi.mock("@/lib/session", () => session)
 
