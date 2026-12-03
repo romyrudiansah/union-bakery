@@ -24,6 +24,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); entrie
 
 - The tablet requirement now covers 768px and the `lg` breakpoint (1024px). The desktop frame starts at `xl`.
 - Removed the submission email draft (`docs/submission-email.md`) from the repository.
+- `docs/react-deep-dive.md` is a personal local note and is listed in `.gitignore`.
 
 ## [Milestone 7] - 2026-12-02
 

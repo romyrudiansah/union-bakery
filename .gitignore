@@ -42,3 +42,6 @@ Thumbs.db
 
 # local AI tooling state
 .claude/
+
+# personal local notes (not part of the assessment repo)
+docs/react-deep-dive.md
