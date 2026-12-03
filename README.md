@@ -6,7 +6,6 @@ Cake e-commerce website built for the **Antikode Frontend Developer Test**. User
 
 - **Production URL:** https://union-bakery-three.vercel.app
 - **Repository:** https://github.com/romyrudiansah/union-bakery
-- **Submission email (draft, not sent):** [docs/submission-email.md](docs/submission-email.md)
 
 ## Project Overview
 
