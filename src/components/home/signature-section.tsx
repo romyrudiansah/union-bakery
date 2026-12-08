@@ -60,6 +60,7 @@ async function SignatureProducts() {
           <ProductCard
             product={product}
             sizes="(min-width: 1280px) 25vw, (min-width: 768px) 31vw, 80vw"
+            revealDelay={staggerDelay(index)}
           />
         </li>
       ))}

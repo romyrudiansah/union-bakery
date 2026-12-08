@@ -16,6 +16,7 @@ Branch: `feature/assessment-motion-polish`
 - Hero CTAs (Shop cakes / Group orders), signature card stagger, and a soft blurred army scrim on the home header when scrolled.
 - Product gallery keyboard arrows and swipe; optional wording/greeting fields expand with a height transition.
 - Mobile nav Menu/X toggle, staggered link rise, and `aria-current` for the active route.
+- Antikode work-page motion language: clip-path media reveals with nested image zoom, 10px fade-up, 100ms stagger, and longer hover zoom easing (`RevealMedia`).
 
 ### Changed
 
