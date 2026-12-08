@@ -37,6 +37,7 @@ export function OptionalMessageField({
   const fieldId = `${id}-field`
   const hintId = `${id}-hint`
   const errorId = `${id}-error`
+  const nearLimit = value.length / maxLength >= 0.9
 
   const handleChange = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     onValueChange(event.target.value)
@@ -50,6 +51,7 @@ export function OptionalMessageField({
     "aria-invalid": error ? true : undefined,
     "aria-describedby": error ? `${hintId} ${errorId}` : hintId,
     className: fieldClassName,
+    tabIndex: enabled ? undefined : -1,
   }
 
   return (
@@ -67,7 +69,8 @@ export function OptionalMessageField({
             type="checkbox"
             checked={enabled}
             onChange={(event) => onEnabledChange(event.target.checked)}
-            aria-controls={enabled ? fieldId : undefined}
+            aria-controls={fieldId}
+            aria-expanded={enabled}
             className="peer size-5 cursor-pointer appearance-none border border-raisin bg-white checked:border-army checked:bg-army focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-army"
           />
           <CheckIcon
@@ -78,30 +81,43 @@ export function OptionalMessageField({
         </span>
       </div>
 
-      {enabled ? (
-        <div className="flex flex-col gap-1">
-          <label htmlFor={fieldId} className="sr-only">
-            {label}
-          </label>
-          {multiline ? (
-            <textarea
-              rows={3}
-              {...sharedProps}
-              className={cn(sharedProps.className, "resize-none")}
-            />
-          ) : (
-            <input type="text" {...sharedProps} />
-          )}
-          <div className="flex justify-between gap-2 text-xs leading-4">
-            <span id={errorId} className="text-destructive">
-              {error}
-            </span>
-            <span className="text-muted-foreground tabular-nums" aria-hidden="true">
-              {value.length}/{maxLength}
-            </span>
+      <div
+        className={cn(
+          "grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none",
+          enabled ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
+        )}
+      >
+        <div className="overflow-hidden" inert={!enabled ? true : undefined}>
+          <div className="flex flex-col gap-1 pt-0">
+            <label htmlFor={fieldId} className="sr-only">
+              {label}
+            </label>
+            {multiline ? (
+              <textarea
+                rows={3}
+                {...sharedProps}
+                className={cn(sharedProps.className, "resize-none")}
+              />
+            ) : (
+              <input type="text" {...sharedProps} />
+            )}
+            <div className="flex justify-between gap-2 text-xs leading-4">
+              <span id={errorId} className="text-destructive">
+                {error}
+              </span>
+              <span
+                className={cn(
+                  "tabular-nums",
+                  nearLimit ? "text-brown" : "text-muted-foreground",
+                )}
+                aria-hidden="true"
+              >
+                {value.length}/{maxLength}
+              </span>
+            </div>
           </div>
         </div>
-      ) : null}
+      </div>
     </div>
   )
 }

@@ -3,7 +3,10 @@
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react"
 
 export type CartDrawerView =
-  { name: "cart" } | { name: "edit"; lineId: string } | { name: "delivery" }
+  | { name: "cart" }
+  | { name: "edit"; lineId: string }
+  | { name: "delivery" }
+  | { name: "success"; message?: string }
 
 type CartDrawerContextValue = {
   isOpen: boolean
@@ -36,7 +39,10 @@ export function CartDrawerProvider({ children }: { children: ReactNode }) {
     setIsOpen(true)
   }, [])
 
-  const closeCart = useCallback(() => setIsOpen(false), [])
+  const closeCart = useCallback(() => {
+    setIsOpen(false)
+    setView(CART_VIEW)
+  }, [])
 
   const value = useMemo(
     () => ({ isOpen, view, openCart, closeCart, setView }),

@@ -1,9 +1,11 @@
 import Image from "next/image"
+import Link from "next/link"
 
+import { SectionLink } from "@/components/layout/section-link"
 import { HOME_CONTENT } from "@/lib/home-content"
 
 export function HeroSection() {
-  const { title, image } = HOME_CONTENT.hero
+  const { title, cta, secondaryCta, image } = HOME_CONTENT.hero
 
   return (
     <section
@@ -29,6 +31,20 @@ export function HeroSection() {
         >
           {title}
         </h1>
+        <div className="mt-5 flex flex-wrap items-center gap-4">
+          <Link
+            href={cta.href}
+            className="inline-flex h-11 items-center justify-center bg-army px-6 text-xs font-bold tracking-wide text-white uppercase transition-[background-color,transform] duration-200 hover:bg-army-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-safe:active:translate-y-px"
+          >
+            {cta.label}
+          </Link>
+          <SectionLink
+            href={secondaryCta.href}
+            className="nav-underline text-xs font-bold tracking-wide text-white uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            {secondaryCta.label}
+          </SectionLink>
+        </div>
       </div>
     </section>
   )

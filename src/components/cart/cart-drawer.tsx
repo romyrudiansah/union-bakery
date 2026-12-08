@@ -3,11 +3,12 @@
 import { XIcon } from "lucide-react"
 import dynamic from "next/dynamic"
 import Link from "next/link"
-import { useRef } from "react"
+import { useRef, type ReactNode } from "react"
 
 import { useCartDrawer } from "@/components/cart/cart-drawer-provider"
 import { CartLineEditor } from "@/components/cart/cart-line-editor"
 import { CartLineItem } from "@/components/cart/cart-line-item"
+import { CheckoutSuccess } from "@/components/cart/checkout-success"
 import { DrawerFooter, drawerActionClassName } from "@/components/cart/drawer-footer"
 import { PriceNote } from "@/components/catalog/page-heading"
 import { Price } from "@/components/catalog/price"
@@ -78,17 +79,31 @@ function EmptyCart({ onClose }: { onClose: () => void }) {
   )
 }
 
+function DrawerPanel({ viewKey, children }: { viewKey: string; children: ReactNode }) {
+  return (
+    <div
+      key={viewKey}
+      className="flex min-h-0 flex-1 flex-col overflow-hidden motion-safe:animate-drawer-enter"
+    >
+      {children}
+    </div>
+  )
+}
+
 export function CartDrawer({ cart }: CartDrawerProps) {
   const { isOpen, view, closeCart, setView, openCart } = useCartDrawer()
   const lines = cart?.lines ?? []
   const editingLine = view.name === "edit" ? lines.find((line) => line.id === view.lineId) : null
   const hasItems = lines.length > 0
   const activeView =
-    (view.name === "edit" && !editingLine) || (view.name === "delivery" && !hasItems)
-      ? "cart"
-      : view.name
+    view.name === "success"
+      ? "success"
+      : (view.name === "edit" && !editingLine) || (view.name === "delivery" && !hasItems)
+        ? "cart"
+        : view.name
   const showCart = () => setView({ name: "cart" })
   const returnFocusRef = useRef<HTMLElement | null>(null)
+  const successMessage = view.name === "success" ? view.message : undefined
 
   return (
     <Sheet open={isOpen} onOpenChange={(open) => (open ? openCart(view) : closeCart())}>
@@ -113,74 +128,99 @@ export function CartDrawer({ cart }: CartDrawerProps) {
           Review your cart, choose a delivery date and check out.
         </SheetDescription>
 
-        {activeView === "cart" ? (
-          <div className="flex items-start justify-between gap-4 px-4 pt-6 pb-2 lg:px-5">
-            <div className="flex flex-col gap-1">
+        {activeView === "success" ? (
+          <DrawerPanel viewKey="success">
+            <div className="flex items-start justify-between gap-4 px-4 pt-6 pb-2 lg:px-5">
               <SheetTitle className="text-2xl leading-8 font-bold text-raisin uppercase">
-                Cart
+                Order confirmed
               </SheetTitle>
-              <PriceNote className="text-sm leading-5 lg:text-sm" />
-            </div>
-            <CloseButton />
-          </div>
-        ) : (
-          <div className="flex flex-col gap-4 px-4 pt-6 pb-4 lg:px-5">
-            <div className="flex items-center justify-between gap-4">
-              <BackButton onClick={showCart} />
               <CloseButton />
             </div>
-            {activeView === "edit" && editingLine ? (
+            <CheckoutSuccess message={successMessage} onClose={closeCart} />
+          </DrawerPanel>
+        ) : null}
+
+        {activeView === "cart" ? (
+          <DrawerPanel viewKey="cart">
+            <div className="flex items-start justify-between gap-4 px-4 pt-6 pb-2 lg:px-5">
+              <div className="flex flex-col gap-1">
+                <SheetTitle className="text-2xl leading-8 font-bold text-raisin uppercase">
+                  Cart
+                </SheetTitle>
+                <PriceNote className="text-sm leading-5 lg:text-sm" />
+              </div>
+              <CloseButton />
+            </div>
+
+            {cart && hasItems ? (
+              <>
+                <ul className="flex-1 overflow-y-auto px-4 lg:px-5" aria-label="Cart items">
+                  {lines.map((line, index) => (
+                    <CartLineItem
+                      key={line.id}
+                      line={line}
+                      enterIndex={index}
+                      onEdit={(lineId) => setView({ name: "edit", lineId })}
+                    />
+                  ))}
+                </ul>
+                <DrawerFooter className="border-t border-raisin bg-white">
+                  <div
+                    aria-live="polite"
+                    className="flex items-center justify-between gap-4 text-xs leading-4 font-medium text-raisin uppercase"
+                  >
+                    <span>Subtotal</span>
+                    <Price
+                      amount={cart.subtotal}
+                      currencyCode={cart.currencyCode}
+                      className="text-xl leading-6"
+                    />
+                  </div>
+                  <Button
+                    type="button"
+                    onClick={() => setView({ name: "delivery" })}
+                    className={drawerActionClassName}
+                  >
+                    Choose delivery time
+                  </Button>
+                </DrawerFooter>
+              </>
+            ) : (
+              <EmptyCart onClose={closeCart} />
+            )}
+          </DrawerPanel>
+        ) : null}
+
+        {activeView === "edit" && editingLine ? (
+          <DrawerPanel viewKey={`edit-${editingLine.id}`}>
+            <div className="flex flex-col gap-4 px-4 pt-6 pb-4 lg:px-5">
+              <div className="flex items-center justify-between gap-4">
+                <BackButton onClick={showCart} />
+                <CloseButton />
+              </div>
               <SheetTitle className="text-xl leading-7 font-bold text-raisin uppercase lg:text-2xl lg:leading-8">
                 {editingLine.productTitle}
               </SheetTitle>
-            ) : (
-              <SheetTitle className="sr-only">Delivery details</SheetTitle>
-            )}
-          </div>
-        )}
-
-        {activeView === "edit" && editingLine ? (
-          <CartLineEditor key={editingLine.id} line={editingLine} onDone={showCart} />
+            </div>
+            <CartLineEditor key={editingLine.id} line={editingLine} onDone={showCart} />
+          </DrawerPanel>
         ) : null}
 
-        {activeView === "delivery" ? <DeliveryForm onCompleted={closeCart} /> : null}
-
-        {activeView === "cart" && cart && hasItems ? (
-          <>
-            <ul className="flex-1 overflow-y-auto px-4 lg:px-5" aria-label="Cart items">
-              {lines.map((line, index) => (
-                <CartLineItem
-                  key={line.id}
-                  line={line}
-                  enterIndex={index}
-                  onEdit={(lineId) => setView({ name: "edit", lineId })}
-                />
-              ))}
-            </ul>
-            <DrawerFooter className="border-t border-raisin bg-white">
-              <div
-                aria-live="polite"
-                className="flex items-center justify-between gap-4 text-xs leading-4 font-medium text-raisin uppercase"
-              >
-                <span>Subtotal</span>
-                <Price
-                  amount={cart.subtotal}
-                  currencyCode={cart.currencyCode}
-                  className="text-xl leading-6"
-                />
+        {activeView === "delivery" ? (
+          <DrawerPanel viewKey="delivery">
+            <div className="flex flex-col gap-4 px-4 pt-6 pb-4 lg:px-5">
+              <div className="flex items-center justify-between gap-4">
+                <BackButton onClick={showCart} />
+                <CloseButton />
               </div>
-              <Button
-                type="button"
-                onClick={() => setView({ name: "delivery" })}
-                className={drawerActionClassName}
-              >
-                Choose delivery time
-              </Button>
-            </DrawerFooter>
-          </>
+              <SheetTitle className="sr-only">Delivery details</SheetTitle>
+            </div>
+            <DeliveryForm
+              onRequiresAuth={closeCart}
+              onSuccess={(message) => setView({ name: "success", message })}
+            />
+          </DrawerPanel>
         ) : null}
-
-        {activeView === "cart" && !hasItems ? <EmptyCart onClose={closeCart} /> : null}
       </SheetContent>
     </Sheet>
   )

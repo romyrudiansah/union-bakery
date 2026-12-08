@@ -18,6 +18,7 @@ export function useAuthOutcome() {
       if (checkout.status === "completed") {
         toast.success("Thank you! Your order has been placed.", { description: checkout.message })
         router.replace("/")
+        openCart({ name: "success", message: checkout.message })
         return
       }
       if (checkout.status === "failed") {

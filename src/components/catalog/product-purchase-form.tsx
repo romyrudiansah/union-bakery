@@ -1,6 +1,14 @@
 "use client"
 
-import { useMemo, useState, useTransition, type FormEvent, type ReactNode } from "react"
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useTransition,
+  type FormEvent,
+  type ReactNode,
+} from "react"
 import { toast } from "sonner"
 
 import { useCartDrawer } from "@/components/cart/cart-drawer-provider"
@@ -11,6 +19,7 @@ import { VariantPicker } from "@/components/catalog/variant-picker"
 import { Button } from "@/components/ui/button"
 import type { ActionResult } from "@/lib/action-result"
 import { getDefaultVariant, type ProductDetailView } from "@/lib/catalog"
+import { cn } from "@/lib/utils"
 import {
   addToCartSchema,
   CAKE_WORDING_MAX,
@@ -29,6 +38,8 @@ type ProductPurchaseFormProps = {
   children?: ReactNode
 }
 
+const ADDED_FEEDBACK_MS = 450
+
 export function ProductPurchaseForm({ product, onAddToCart, children }: ProductPurchaseFormProps) {
   const [variantId, setVariantId] = useState(() => getDefaultVariant(product.variants)?.id ?? "")
   const [quantity, setQuantity] = useState(QUANTITY_MIN)
@@ -37,8 +48,16 @@ export function ProductPurchaseForm({ product, onAddToCart, children }: ProductP
   const [greetingEnabled, setGreetingEnabled] = useState(false)
   const [greetingCard, setGreetingCard] = useState("")
   const [errors, setErrors] = useState<FieldErrors>({})
+  const [justAdded, setJustAdded] = useState(false)
   const [isPending, startTransition] = useTransition()
   const { openCart } = useCartDrawer()
+  const openCartTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  useEffect(() => {
+    return () => {
+      if (openCartTimeoutRef.current) clearTimeout(openCartTimeoutRef.current)
+    }
+  }, [])
 
   const selectedVariant = useMemo(
     () => product.variants.find((variant) => variant.id === variantId) ?? null,
@@ -48,7 +67,7 @@ export function ProductPurchaseForm({ product, onAddToCart, children }: ProductP
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    if (!isAvailable || isPending) return
+    if (!isAvailable || isPending || justAdded) return
 
     const parsed = addToCartSchema.safeParse({
       variantId,
@@ -76,7 +95,12 @@ export function ProductPurchaseForm({ product, onAddToCart, children }: ProductP
         return
       }
       toast.success(`${product.title} added to your cart.`)
-      openCart()
+      setJustAdded(true)
+      openCartTimeoutRef.current = setTimeout(() => {
+        openCart()
+        setJustAdded(false)
+        openCartTimeoutRef.current = null
+      }, ADDED_FEEDBACK_MS)
     })
   }
 
@@ -90,9 +114,10 @@ export function ProductPurchaseForm({ product, onAddToCart, children }: ProductP
             </h1>
             {selectedVariant ? (
               <Price
+                key={`${selectedVariant.id}-${selectedVariant.price}`}
                 amount={selectedVariant.price}
                 currencyCode={selectedVariant.currencyCode}
-                className="shrink-0 text-xl leading-7 lg:text-2xl lg:leading-8"
+                className="shrink-0 text-xl leading-7 motion-safe:animate-soft-pop lg:text-2xl lg:leading-8"
               />
             ) : null}
           </div>
@@ -159,15 +184,24 @@ export function ProductPurchaseForm({ product, onAddToCart, children }: ProductP
               onChange={setQuantity}
               min={QUANTITY_MIN}
               max={QUANTITY_MAX}
-              disabled={!isAvailable || isPending}
+              disabled={!isAvailable || isPending || justAdded}
             />
           </div>
           <Button
             type="submit"
-            disabled={!isAvailable || isPending}
-            className="h-11 px-6 text-xs font-bold tracking-wide uppercase"
+            disabled={!isAvailable || isPending || justAdded}
+            className={cn(
+              "h-11 min-w-28 px-6 text-xs font-bold tracking-wide uppercase",
+              justAdded && "motion-safe:animate-cart-pop",
+            )}
           >
-            {isAvailable ? (isPending ? "Adding…" : "Add to cart") : "Sold out"}
+            {isAvailable
+              ? isPending
+                ? "Adding…"
+                : justAdded
+                  ? "Added"
+                  : "Add to cart"
+              : "Sold out"}
           </Button>
         </div>
         {!isAvailable ? (

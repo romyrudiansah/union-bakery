@@ -35,7 +35,7 @@ export function VariantPicker({ name, legend, variants, value, onChange }: Varia
                 className={cn(
                   "flex h-16 cursor-pointer flex-col items-center justify-center border border-dashed border-raisin/40 bg-white/40 text-center transition-[border-color,background-color,box-shadow,transform] duration-200 lg:h-[72px]",
                   "motion-safe:active:scale-[0.98]",
-                  "peer-checked:border-solid peer-checked:border-army peer-checked:bg-white peer-checked:ring-1 peer-checked:ring-army",
+                  "peer-checked:border-solid peer-checked:border-army peer-checked:bg-white peer-checked:ring-1 peer-checked:ring-army peer-checked:motion-safe:animate-soft-pop",
                   "peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-army",
                   "hover:border-army",
                   !variant.available && "opacity-60",

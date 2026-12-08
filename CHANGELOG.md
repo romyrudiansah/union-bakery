@@ -5,6 +5,25 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); entrie
 
 ## [Unreleased]
 
+## [Milestone 8] - 2026-12-08
+
+Branch: `feature/assessment-motion-polish`
+
+### Added
+
+- Cart drawer views (`cart` / `edit` / `delivery` / `success`) enter with a short slide-fade; checkout success shows a branded thank-you panel with Continue shopping.
+- Add to cart shows a brief “Added” pulse before the drawer opens; quantity ticks and variant tiles soft-pop on change.
+- Hero CTAs (Shop cakes / Group orders), signature card stagger, and a soft blurred army scrim on the home header when scrolled.
+- Product gallery keyboard arrows and swipe; optional wording/greeting fields expand with a height transition.
+- Mobile nav Menu/X toggle, staggered link rise, and `aria-current` for the active route.
+
+### Changed
+
+- Delivery form callbacks are `onSuccess` / `onRequiresAuth` so the drawer can keep the success view open after checkout.
+- Resumed checkout after login opens the cart success panel on the home page.
+
+## [Unreleased — earlier]
+
 ### Added
 
 - Group Order and FAQ scroll smoothly to their sections. The motion is skipped when `prefers-reduced-motion` is set.

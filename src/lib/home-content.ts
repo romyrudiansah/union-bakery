@@ -1,6 +1,8 @@
 export const HOME_CONTENT = {
   hero: {
     title: "Handcrafted delights for every occasion. Made fresh daily.",
+    cta: { label: "Shop cakes", href: "/shop" },
+    secondaryCta: { label: "Group orders", href: "#group-order" },
     image: {
       src: "/home/hero.jpg",
       alt: "Slice of layered Union Bakery cake with the whole cake and branded box behind it",

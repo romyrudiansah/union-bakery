@@ -31,7 +31,8 @@ import { cn } from "@/lib/utils"
 import { deliverySchema, type DeliveryInput } from "@/lib/validation"
 
 type DeliveryFormProps = {
-  onCompleted: () => void
+  onRequiresAuth: () => void
+  onSuccess: (message: string) => void
 }
 
 type DeliveryErrors = Partial<Record<keyof DeliveryInput, string>>
@@ -67,7 +68,7 @@ function FieldError({ id, message }: { id: string; message?: string }) {
   )
 }
 
-export function DeliveryForm({ onCompleted }: DeliveryFormProps) {
+export function DeliveryForm({ onRequiresAuth, onSuccess }: DeliveryFormProps) {
   const router = useRouter()
   const [deliveryDate, setDeliveryDate] = useState("")
   const [deliveryTime, setDeliveryTime] = useState("")
@@ -102,12 +103,12 @@ export function DeliveryForm({ onCompleted }: DeliveryFormProps) {
       }
       if (result.data.status === "requires-auth") {
         toast.info("Please log in to complete your order. We'll check out right after.")
-        onCompleted()
+        onRequiresAuth()
         router.push("/login?next=checkout")
         return
       }
       toast.success("Thank you! Your order has been placed.", { description: result.data.message })
-      onCompleted()
+      onSuccess(result.data.message)
     })
   }
 
