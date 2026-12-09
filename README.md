@@ -2,7 +2,7 @@
 
 Cake e-commerce website built for the **Antikode Frontend Developer Test**. Users browse cakes, manage a shopping cart (with cake wording and greeting card messages), enter delivery details, and check out after logging in.
 
-> Status: **Milestone 8 — creative motion polish (local).** Preview on `feature/assessment-motion-polish` before push. See [Project Progress](#project-progress--milestones).
+> Status: **Milestone 8 — creative motion polish merged into `main`.** See [Project Progress](#project-progress--milestones).
 
 - **Production URL:** https://union-bakery-three.vercel.app
 - **Repository:** https://github.com/romyrudiansah/union-bakery
@@ -185,17 +185,17 @@ The cart specs remove every line they add at the end of a successful run. Each P
 
 ## Project Progress & Milestones
 
-| Milestone                                 | Branch                            | Status    |
-| ----------------------------------------- | --------------------------------- | --------- |
-| M0 — Repository & tooling setup           | `feature/assessment-setup`        | Completed |
-| M1 — Architecture & foundation            | `feature/assessment-architecture` | Completed |
-| M2 — Catalog (home, shop, product detail) | `feature/assessment-catalog`      | Completed |
-| M3 — Cart, auth, delivery & checkout      | `feature/assessment-cart-auth`    | Completed |
-| M4 — UI fidelity & responsive             | `feature/assessment-ui`           | Completed |
-| M5 — Testing & QA                         | `feature/assessment-testing`      | Completed |
-| M6 — Deployment                           | `feature/assessment-deployment`   | Completed |
-| M7 — Final review & submission            | `feature/assessment-final-review` | Completed |
-| M8 — Creative motion & interaction polish | `feature/assessment-motion-polish` | In progress (local) |
+| Milestone                                 | Branch                             | Status    |
+| ----------------------------------------- | ---------------------------------- | --------- |
+| M0 — Repository & tooling setup           | `feature/assessment-setup`         | Completed |
+| M1 — Architecture & foundation            | `feature/assessment-architecture`  | Completed |
+| M2 — Catalog (home, shop, product detail) | `feature/assessment-catalog`       | Completed |
+| M3 — Cart, auth, delivery & checkout      | `feature/assessment-cart-auth`     | Completed |
+| M4 — UI fidelity & responsive             | `feature/assessment-ui`            | Completed |
+| M5 — Testing & QA                         | `feature/assessment-testing`       | Completed |
+| M6 — Deployment                           | `feature/assessment-deployment`    | Completed |
+| M7 — Final review & submission            | `feature/assessment-final-review`  | Completed |
+| M8 — Creative motion & interaction polish | `feature/assessment-motion-polish` | Completed |
 
 ## Changelog
 
