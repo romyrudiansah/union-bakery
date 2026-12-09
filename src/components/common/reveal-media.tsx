@@ -43,7 +43,7 @@ export function RevealMedia({ children, className, eager = false, style }: Revea
       ref={ref}
       style={style}
       className={cn(
-        "reveal-media",
+        "reveal-media relative overflow-hidden",
         eager && "reveal-media--eager",
         revealed && "is-revealed",
         className,

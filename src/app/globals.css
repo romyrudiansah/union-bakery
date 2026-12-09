@@ -268,12 +268,8 @@ select:is(:-webkit-autofill, :autofill):focus {
 /*
   Antikode-style media reveal: clip wipe + nested image zoom.
   Toggle with .is-revealed (IntersectionObserver) or .reveal-media--eager on load.
+  Position and overflow are set as utilities in RevealMedia so callers can override them.
 */
-.reveal-media {
-  position: relative;
-  overflow: hidden;
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .reveal-media:not(.is-revealed):not(.reveal-media--eager) {
     opacity: 0;
