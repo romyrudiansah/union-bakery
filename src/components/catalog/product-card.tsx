@@ -40,7 +40,7 @@ export function ProductCard({
             sizes={sizes}
             preload={preload}
             data-reveal-img
-            className="object-cover hover-media-zoom group-hover:scale-[1.05] motion-reduce:transition-none"
+            className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:scale-[1.04] motion-reduce:transition-none"
           />
         ) : (
           <div className="flex size-full items-center justify-center text-xs text-muted-foreground uppercase">

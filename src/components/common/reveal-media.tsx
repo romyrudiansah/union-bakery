@@ -49,7 +49,8 @@ export function RevealMedia({ children, className, eager = false, style }: Revea
         className,
       )}
     >
-      {children}
+      {/* Entrance zoom lives here so image hover can transition transform on its own. */}
+      <div className="reveal-media__zoom relative size-full">{children}</div>
     </div>
   )
 }

@@ -1,28 +1,40 @@
 import type { ReactNode } from "react"
 
+import { RevealGroup } from "@/components/common/reveal-group"
 import { SectionLink } from "@/components/layout/section-link"
+import { cascadeDelay } from "@/lib/motion"
 import { FOOTER_CONTACT_ID, FOOTER_NAV, type NavLink } from "@/lib/navigation"
 
 type FooterColumnProps = {
   title: string
+  column: number
   id?: string
   children: ReactNode
 }
 
-function FooterColumn({ title, id, children }: FooterColumnProps) {
+function FooterColumn({ title, column, id, children }: FooterColumnProps) {
   return (
     <div id={id} className="flex scroll-mt-20 flex-col gap-4">
-      <h2 className="text-xs leading-4 font-medium text-white/70 uppercase">{title}</h2>
+      <h2
+        className="reveal-item text-xs leading-4 font-medium text-white/70 uppercase"
+        style={{ animationDelay: cascadeDelay(column, 0) }}
+      >
+        {title}
+      </h2>
       {children}
     </div>
   )
 }
 
-function FooterLinks({ links }: { links: readonly NavLink[] }) {
+function FooterLinks({ links, column }: { links: readonly NavLink[]; column: number }) {
   return (
     <ul className="flex flex-col gap-2">
-      {links.map((link) => (
-        <li key={link.href + link.label}>
+      {links.map((link, index) => (
+        <li
+          key={link.href + link.label}
+          className="reveal-item"
+          style={{ animationDelay: cascadeDelay(column, index + 1) }}
+        >
           <FooterLink link={link} />
         </li>
       ))}
@@ -61,15 +73,19 @@ function FooterLink({ link }: { link: NavLink }) {
 export function SiteFooter() {
   return (
     <footer className="bg-raisin text-white">
-      <div className="grid grid-cols-1 gap-8 px-4 py-10 sm:grid-cols-2 lg:gap-8 lg:px-8 lg:py-12 xl:grid-cols-4 xl:gap-6 xl:px-10 xl:py-15">
-        <FooterColumn title="Union Bakery">
-          <FooterLinks links={FOOTER_NAV.brand} />
+      <RevealGroup className="grid grid-cols-1 gap-8 px-4 py-10 sm:grid-cols-2 lg:gap-8 lg:px-8 lg:py-12 xl:grid-cols-4 xl:gap-6 xl:px-10 xl:py-15">
+        <FooterColumn title="Union Bakery" column={0}>
+          <FooterLinks links={FOOTER_NAV.brand} column={0} />
         </FooterColumn>
 
-        <FooterColumn title="Get in touch" id={FOOTER_CONTACT_ID}>
+        <FooterColumn title="Get in touch" column={1} id={FOOTER_CONTACT_ID}>
           <ul className="flex flex-col gap-2">
-            {FOOTER_NAV.contact.map((item) => (
-              <li key={item.href} className="flex items-baseline gap-1">
+            {FOOTER_NAV.contact.map((item, index) => (
+              <li
+                key={item.href}
+                className="reveal-item flex items-baseline gap-1"
+                style={{ animationDelay: cascadeDelay(1, index + 1) }}
+              >
                 <span className="text-xs leading-4">{item.prefix}</span>
                 <FooterLink link={item} />
               </li>
@@ -77,19 +93,23 @@ export function SiteFooter() {
           </ul>
         </FooterColumn>
 
-        <FooterColumn title="Connect with us">
-          <FooterLinks links={FOOTER_NAV.social} />
+        <FooterColumn title="Connect with us" column={2}>
+          <FooterLinks links={FOOTER_NAV.social} column={2} />
         </FooterColumn>
 
-        <FooterColumn title="Links">
-          <FooterLinks links={FOOTER_NAV.legal} />
+        <FooterColumn title="Links" column={3}>
+          <FooterLinks links={FOOTER_NAV.legal} column={3} />
         </FooterColumn>
-      </div>
+      </RevealGroup>
 
-      <div className="flex flex-col gap-1 border-t border-white/20 px-4 py-4 text-xs leading-4 font-medium text-white/70 sm:flex-row sm:gap-4 lg:px-8 xl:px-10">
-        <p>© 2024 The Union Group. All rights reserved.</p>
-        <p>Site by Antikode.</p>
-      </div>
+      <RevealGroup className="flex flex-col gap-1 border-t border-white/20 px-4 py-4 text-xs leading-4 font-medium text-white/70 sm:flex-row sm:gap-4 lg:px-8 xl:px-10">
+        <p className="reveal-item" style={{ animationDelay: cascadeDelay(0, 0) }}>
+          © 2024 The Union Group. All rights reserved.
+        </p>
+        <p className="reveal-item" style={{ animationDelay: cascadeDelay(1, 0) }}>
+          Site by Antikode.
+        </p>
+      </RevealGroup>
     </footer>
   )
 }

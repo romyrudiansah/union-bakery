@@ -17,6 +17,12 @@ Branch: `feature/assessment-motion-polish`
 - Product gallery keyboard arrows and swipe; optional wording/greeting fields expand with a height transition.
 - Mobile nav Menu/X toggle, staggered link rise, and `aria-current` for the active route.
 - Antikode work-page motion language: clip-path media reveals with nested image zoom, 10px fade-up, 100ms stagger, and longer hover zoom easing (`RevealMedia`).
+- Footer columns, links and the copyright bar cascade in left-to-right and top-to-bottom each time the footer enters the viewport (`RevealGroup`), like the Antikode footer.
+
+### Fixed
+
+- Product image hover in the shop no longer stutters: the entrance zoom runs on a wrapper, so the image's own hover transform transitions smoothly.
+- The footer copyright bar never became visible because a negative observer margin was taller than the bar pinned to the page bottom.
 
 ### Changed
 

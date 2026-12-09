@@ -285,8 +285,8 @@ select:is(:-webkit-autofill, :autofill):focus {
     animation: reveal-up 1s var(--ease-reveal) both;
   }
 
-  .reveal-media.is-revealed :is(img, [data-reveal-img]),
-  .reveal-media.reveal-media--eager :is(img, [data-reveal-img]) {
+  .reveal-media.is-revealed .reveal-media__zoom,
+  .reveal-media.reveal-media--eager .reveal-media__zoom {
     animation: media-zoom 1.5s var(--ease-reveal) 0.15s both;
   }
 }
@@ -294,6 +294,29 @@ select:is(:-webkit-autofill, :autofill):focus {
 @media (prefers-reduced-motion: reduce) {
   .reveal-media {
     opacity: 1;
+  }
+}
+
+/* Staggered fade-up while a group is in view (Antikode footer). */
+@keyframes group-rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-group:not(.is-visible) .reveal-item {
+    opacity: 0;
+    transform: translateY(1.75rem);
+  }
+
+  .reveal-group.is-visible .reveal-item {
+    animation: group-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 }
 
