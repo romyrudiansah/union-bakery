@@ -19,6 +19,7 @@ Branch: `feature/assessment-motion-polish`
 - Antikode work-page motion language: clip-path media reveals with nested image zoom, 10px fade-up, 100ms stagger, and longer hover zoom easing (`RevealMedia`).
 - Delivery form fields and the checkout button rise in one after another, matching the staggered cart line items.
 - Footer columns, links and the copyright bar cascade in left-to-right and top-to-bottom each time the footer enters the viewport (`RevealGroup`), like the Antikode footer.
+- Product card titles draw an underline in from the left when the card is hovered or focused and retract it to the right on leave (`card-underline`).
 
 ### Fixed
 

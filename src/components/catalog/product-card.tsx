@@ -52,7 +52,7 @@ export function ProductCard({
         <h3 className="text-xs leading-4 font-semibold text-raisin uppercase transition-colors duration-300 group-hover:text-army sm:text-sm lg:text-base lg:leading-6">
           <Link
             href={`/shop/${product.handle}`}
-            className="decoration-1 underline-offset-4 group-hover:underline after:absolute after:inset-0 focus-visible:outline-none after:focus-visible:outline-2 after:focus-visible:outline-offset-2 after:focus-visible:outline-army"
+            className="card-underline after:absolute after:inset-0 focus-visible:outline-none after:focus-visible:outline-2 after:focus-visible:outline-offset-2 after:focus-visible:outline-army"
           >
             {product.title}
           </Link>
