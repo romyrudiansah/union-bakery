@@ -9,7 +9,7 @@ export function QualitySection() {
   return (
     <section
       aria-labelledby="quality-title"
-      className="relative h-[480px] overflow-hidden lg:h-[560px] xl:h-[660px]"
+      className="relative h-[480px] overflow-clip lg:h-[560px] xl:h-[660px]"
     >
       <RevealMedia className="absolute inset-0">
         <Image

@@ -27,6 +27,8 @@ Branch: `feature/assessment-motion-polish`
 - The footer copyright bar never became visible because a negative observer margin was taller than the bar pinned to the page bottom.
 - Group order and product gallery image hovers snapped instead of easing: Tailwind v4 `scale-*` sets the `scale` property, while `hover-media-zoom` only transitioned `transform`.
 - Home hero and "Union made" images collapsed to 0px height: an unlayered `.reveal-media { position: relative }` rule overrode the `absolute inset-0` utility. Position and overflow are now utilities on `RevealMedia`, so callers can override them.
+- The "Union made" caption stayed frozen at ~93% opacity on tablet: its `overflow-hidden` section became the `view()` scroller, so the scroll-driven fade never progressed. The section now uses `overflow-clip`.
+- Signature cards peeking from the edge of the tablet carousel (768px / 1024px) stayed blank because less than 18% was visible. `RevealMedia` now reveals on any visible sliver.
 
 ### Changed
 

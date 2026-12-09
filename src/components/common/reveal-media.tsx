@@ -31,7 +31,8 @@ export function RevealMedia({ children, className, eager = false, style }: Revea
         setRevealed(true)
         observer.disconnect()
       },
-      { threshold: 0.18, rootMargin: "0px 0px -8% 0px" },
+      // Any visible sliver counts, so cards peeking from the edge of a carousel are not blank.
+      { threshold: 0, rootMargin: "0px 0px -8% 0px" },
     )
 
     observer.observe(node)

@@ -272,7 +272,8 @@ select:is(:-webkit-autofill, :autofill):focus {
   }
 }
 
-/* Scroll-driven text/block fade-up. Unsupported browsers keep content visible. */
+/* Scroll-driven text/block fade-up. Unsupported browsers keep content visible.
+   An `overflow: hidden` ancestor becomes the view() scroller and freezes progress; use `overflow-clip`. */
 @layer base {
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
