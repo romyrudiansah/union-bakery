@@ -23,6 +23,7 @@ Branch: `feature/assessment-motion-polish`
 
 - Product image hover in the shop no longer stutters: the entrance zoom runs on a wrapper, so the image's own hover transform transitions smoothly.
 - The footer copyright bar never became visible because a negative observer margin was taller than the bar pinned to the page bottom.
+- Group order and product gallery image hovers snapped instead of easing: Tailwind v4 `scale-*` sets the `scale` property, while `hover-media-zoom` only transitioned `transform`.
 - Home hero and "Union made" images collapsed to 0px height: an unlayered `.reveal-media { position: relative }` rule overrode the `absolute inset-0` utility. Position and overflow are now utilities on `RevealMedia`, so callers can override them.
 
 ### Changed

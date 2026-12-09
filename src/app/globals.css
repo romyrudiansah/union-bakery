@@ -316,8 +316,11 @@ select:is(:-webkit-autofill, :autofill):focus {
   }
 }
 
+/* Tailwind v4 `scale-*` sets the `scale` property, not `transform`, so both are transitioned. */
 @utility hover-media-zoom {
-  transition: transform 1.2s var(--ease-media);
+  transition-property: transform, scale;
+  transition-duration: 1.2s;
+  transition-timing-function: var(--ease-media);
 }
 
 @media (prefers-reduced-motion: reduce) {
