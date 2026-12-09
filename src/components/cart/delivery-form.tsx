@@ -27,16 +27,20 @@ import {
   formatDeliveryDate,
   getTodayIsoDate,
 } from "@/lib/delivery"
+import { staggerDelay } from "@/lib/motion"
 import { cn } from "@/lib/utils"
 import { deliverySchema, type DeliveryInput } from "@/lib/validation"
 
 type DeliveryFormProps = {
-  onCompleted: () => void
+  onRequiresAuth: () => void
+  onSuccess: (message: string) => void
 }
 
 type DeliveryErrors = Partial<Record<keyof DeliveryInput, string>>
 
 const PHONE_HINT_ID = "delivery-phone-hint"
+
+const fieldGroupClassName = "flex flex-col gap-1 motion-safe:animate-rise"
 
 const calendarClassNames = {
   caption_label: "text-sm font-bold select-none",
@@ -67,7 +71,7 @@ function FieldError({ id, message }: { id: string; message?: string }) {
   )
 }
 
-export function DeliveryForm({ onCompleted }: DeliveryFormProps) {
+export function DeliveryForm({ onRequiresAuth, onSuccess }: DeliveryFormProps) {
   const router = useRouter()
   const [deliveryDate, setDeliveryDate] = useState("")
   const [deliveryTime, setDeliveryTime] = useState("")
@@ -102,19 +106,19 @@ export function DeliveryForm({ onCompleted }: DeliveryFormProps) {
       }
       if (result.data.status === "requires-auth") {
         toast.info("Please log in to complete your order. We'll check out right after.")
-        onCompleted()
+        onRequiresAuth()
         router.push("/login?next=checkout")
         return
       }
       toast.success("Thank you! Your order has been placed.", { description: result.data.message })
-      onCompleted()
+      onSuccess(result.data.message)
     })
   }
 
   return (
     <form onSubmit={handleSubmit} noValidate className="flex flex-1 flex-col overflow-hidden">
       <div className="flex flex-col gap-6 overflow-y-auto px-4 pt-2 pb-4 lg:px-5">
-        <div className="flex flex-col gap-1">
+        <div className={fieldGroupClassName} style={{ animationDelay: staggerDelay(0) }}>
           <Label htmlFor="delivery-date" className={fieldLabelClassName}>
             Delivery date
           </Label>
@@ -156,7 +160,7 @@ export function DeliveryForm({ onCompleted }: DeliveryFormProps) {
           <FieldError id="delivery-date-error" message={errors.deliveryDate} />
         </div>
 
-        <div className="flex flex-col gap-1">
+        <div className={fieldGroupClassName} style={{ animationDelay: staggerDelay(1) }}>
           <Label htmlFor="delivery-time" className={fieldLabelClassName}>
             Delivery time
           </Label>
@@ -183,7 +187,7 @@ export function DeliveryForm({ onCompleted }: DeliveryFormProps) {
           <FieldError id="delivery-time-error" message={errors.deliveryTime} />
         </div>
 
-        <div className="flex flex-col gap-1">
+        <div className={fieldGroupClassName} style={{ animationDelay: staggerDelay(2) }}>
           <Label htmlFor="delivery-phone" className={fieldLabelClassName}>
             Phone number
           </Label>
@@ -208,7 +212,10 @@ export function DeliveryForm({ onCompleted }: DeliveryFormProps) {
         </div>
       </div>
 
-      <DrawerFooter className="lg:mt-0 lg:pt-0">
+      <DrawerFooter
+        className="motion-safe:animate-rise lg:mt-0 lg:pt-0"
+        style={{ animationDelay: staggerDelay(3) }}
+      >
         <Button type="submit" disabled={isPending} className={drawerActionClassName}>
           {isPending ? "Placing order…" : "Proceed to checkout"}
         </Button>

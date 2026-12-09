@@ -2,7 +2,7 @@
 
 Cake e-commerce website built for the **Antikode Frontend Developer Test**. Users browse cakes, manage a shopping cart (with cake wording and greeting card messages), enter delivery details, and check out after logging in.
 
-> Status: **Milestone 7 — submitted for review.** Production is live. See [Project Progress](#project-progress--milestones).
+> Status: **Milestone 8 — creative motion polish merged into `main`.** See [Project Progress](#project-progress--milestones).
 
 - **Production URL:** https://union-bakery-three.vercel.app
 - **Repository:** https://github.com/romyrudiansah/union-bakery
@@ -54,7 +54,7 @@ Cake e-commerce website built for the **Antikode Frontend Developer Test**. User
 - **Account.** `/account` shows the customer from `GET /customer` and offers logout; guests are redirected to `/login`.
 - **Domain mapping.** `src/lib/catalog.ts` maps API DTOs to UI models (`Product`, `ProductDetailView`), so components never depend on the raw Shopify shape.
 - **Design tokens.** Figma colors (army green `#3F4B1F`, raisin black `#211D1F`, philippine brown `#661419`) and fonts are defined as Tailwind theme tokens in `src/app/globals.css`, together with the `paper-texture` background utility.
-- **UI & accessibility.** Login and register use the logo-only header from their Figma frames; every other page uses the full navigation. Forms share underlined field styles (`src/components/common/field-styles.ts`). A skip link, visible focus styles, labelled icon buttons and a password visibility toggle are provided; the cart drawer traps focus, closes on `Escape` and returns focus to the control that opened it. Motion covers the page enter, a slow hero/quality image drift, scroll-revealed home sections, staggered product cards, gallery crossfades, a growing nav underline and a cart-count pop, on top of the drawer slide and card hover. Animations are disabled when `prefers-reduced-motion` is set. Layouts are checked for horizontal overflow at 360, 768, 1024, 1280 and 1440 px. The shop grid uses 2 / 3 / 3 / 4 columns from mobile through `lg` (tablet) and switches to four columns at `xl`. Desktop frame spacing (hero offset, group-order image, header) starts at `xl`; `lg` keeps a wider tablet layout.
+- **UI & accessibility.** Login and register use the logo-only header from their Figma frames; every other page uses the full navigation. Forms share underlined field styles (`src/components/common/field-styles.ts`). A skip link, visible focus styles, labelled icon buttons and a password visibility toggle are provided; the cart drawer traps focus, closes on `Escape` and returns focus to the control that opened it. Motion covers page enter, hero/quality ken burns, scroll-revealed home sections, staggered signature and shop cards, gallery crossfade with keyboard/swipe, drawer view enters and a checkout success panel, add-to-cart “Added” feedback with cart-count pop, quantity ticks, optional-field expands, variant soft-pop, hero CTAs, a soft home-header scrim, and mobile-nav stagger. Animations are disabled when `prefers-reduced-motion` is set. Layouts are checked for horizontal overflow at 360, 768, 1024, 1280 and 1440 px. The shop grid uses 2 / 3 / 3 / 4 columns from mobile through `lg` (tablet) and switches to four columns at `xl`. Desktop frame spacing (hero offset, group-order image, header) starts at `xl`; `lg` keeps a wider tablet layout.
 
 ### Folder structure
 
@@ -185,16 +185,17 @@ The cart specs remove every line they add at the end of a successful run. Each P
 
 ## Project Progress & Milestones
 
-| Milestone                                 | Branch                            | Status    |
-| ----------------------------------------- | --------------------------------- | --------- |
-| M0 — Repository & tooling setup           | `feature/assessment-setup`        | Completed |
-| M1 — Architecture & foundation            | `feature/assessment-architecture` | Completed |
-| M2 — Catalog (home, shop, product detail) | `feature/assessment-catalog`      | Completed |
-| M3 — Cart, auth, delivery & checkout      | `feature/assessment-cart-auth`    | Completed |
-| M4 — UI fidelity & responsive             | `feature/assessment-ui`           | Completed |
-| M5 — Testing & QA                         | `feature/assessment-testing`      | Completed |
-| M6 — Deployment                           | `feature/assessment-deployment`   | Completed |
-| M7 — Final review & submission            | `feature/assessment-final-review` | Completed |
+| Milestone                                 | Branch                             | Status    |
+| ----------------------------------------- | ---------------------------------- | --------- |
+| M0 — Repository & tooling setup           | `feature/assessment-setup`         | Completed |
+| M1 — Architecture & foundation            | `feature/assessment-architecture`  | Completed |
+| M2 — Catalog (home, shop, product detail) | `feature/assessment-catalog`       | Completed |
+| M3 — Cart, auth, delivery & checkout      | `feature/assessment-cart-auth`     | Completed |
+| M4 — UI fidelity & responsive             | `feature/assessment-ui`            | Completed |
+| M5 — Testing & QA                         | `feature/assessment-testing`       | Completed |
+| M6 — Deployment                           | `feature/assessment-deployment`    | Completed |
+| M7 — Final review & submission            | `feature/assessment-final-review`  | Completed |
+| M8 — Creative motion & interaction polish | `feature/assessment-motion-polish` | Completed |
 
 ## Changelog
 

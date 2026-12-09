@@ -14,7 +14,7 @@ vi.mock("sonner", () => ({ toast: { info: vi.fn(), error: vi.fn(), success: vi.f
 describe("DeliveryForm", () => {
   it("shows linked errors and skips checkout when the details are missing", async () => {
     const user = userEvent.setup()
-    render(<DeliveryForm onCompleted={vi.fn()} />)
+    render(<DeliveryForm onRequiresAuth={vi.fn()} onSuccess={vi.fn()} />)
 
     await user.click(screen.getByRole("button", { name: "Proceed to checkout" }))
 
@@ -29,7 +29,7 @@ describe("DeliveryForm", () => {
   })
 
   it("has no axe violations", async () => {
-    const { container } = render(<DeliveryForm onCompleted={vi.fn()} />)
+    const { container } = render(<DeliveryForm onRequiresAuth={vi.fn()} onSuccess={vi.fn()} />)
     expect(await axe(container)).toHaveNoViolations()
   })
 })

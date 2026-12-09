@@ -5,6 +5,38 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); entrie
 
 ## [Unreleased]
 
+## [Milestone 8] - 2026-12-08
+
+Branch: `feature/assessment-motion-polish`
+
+### Added
+
+- Cart drawer views (`cart` / `edit` / `delivery` / `success`) enter with a short slide-fade; checkout success shows a branded thank-you panel with Continue shopping.
+- Add to cart shows a brief “Added” pulse before the drawer opens; quantity ticks and variant tiles soft-pop on change.
+- Hero CTAs (Shop cakes / Group orders), signature card stagger, and a soft blurred army scrim on the home header when scrolled.
+- Product gallery keyboard arrows and swipe; optional wording/greeting fields expand with a height transition.
+- Mobile nav Menu/X toggle, staggered link rise, and `aria-current` for the active route.
+- Antikode work-page motion language: clip-path media reveals with nested image zoom, 10px fade-up, 100ms stagger, and longer hover zoom easing (`RevealMedia`).
+- Delivery form fields and the checkout button rise in one after another, matching the staggered cart line items.
+- Footer columns, links and the copyright bar cascade in left-to-right and top-to-bottom each time the footer enters the viewport (`RevealGroup`), like the Antikode footer.
+- Product card titles draw an underline in from the left when the card is hovered or focused and retract it to the right on leave (`card-underline`).
+
+### Fixed
+
+- Product image hover in the shop no longer stutters: the entrance zoom runs on a wrapper, so the image's own hover transform transitions smoothly.
+- The footer copyright bar never became visible because a negative observer margin was taller than the bar pinned to the page bottom.
+- Group order and product gallery image hovers snapped instead of easing: Tailwind v4 `scale-*` sets the `scale` property, while `hover-media-zoom` only transitioned `transform`.
+- Home hero and "Union made" images collapsed to 0px height: an unlayered `.reveal-media { position: relative }` rule overrode the `absolute inset-0` utility. Position and overflow are now utilities on `RevealMedia`, so callers can override them.
+- The "Union made" caption stayed frozen at ~93% opacity on tablet: its `overflow-hidden` section became the `view()` scroller, so the scroll-driven fade never progressed. The section now uses `overflow-clip`.
+- Signature cards peeking from the edge of the tablet carousel (768px / 1024px) stayed blank because less than 18% was visible. `RevealMedia` now reveals on any visible sliver.
+
+### Changed
+
+- Delivery form callbacks are `onSuccess` / `onRequiresAuth` so the drawer can keep the success view open after checkout.
+- Resumed checkout after login opens the cart success panel on the home page.
+
+## [Unreleased — earlier]
+
 ### Added
 
 - Group Order and FAQ scroll smoothly to their sections. The motion is skipped when `prefers-reduced-motion` is set.

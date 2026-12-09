@@ -34,10 +34,19 @@
   --font-serif: var(--font-eb-garamond), ui-serif, Georgia, serif;
   --font-display: var(--font-rozha-one), ui-serif, Georgia, serif;
 
+  /* Motion language inspired by antikode.com/work: soft fade-up, clip reveals, media zoom. */
+  --ease-reveal: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-media: cubic-bezier(0.2, 0.7, 0.2, 1);
+
   --animate-page-enter: page-enter 0.45s ease both;
-  --animate-rise: rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-rise: rise 1s var(--ease-reveal) both;
   --animate-kenburns: kenburns 16s ease-out both;
   --animate-cart-pop: cart-pop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-drawer-enter: drawer-enter 0.45s var(--ease-reveal) both;
+  --animate-tick: tick 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-soft-pop: soft-pop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-reveal-up: reveal-up 1s var(--ease-reveal) both;
+  --animate-media-zoom: media-zoom 1.5s var(--ease-reveal) both;
 
   @keyframes page-enter {
     from {
@@ -51,7 +60,7 @@
   @keyframes rise {
     from {
       opacity: 0;
-      transform: translateY(1rem);
+      transform: translateY(10px);
     }
     to {
       opacity: 1;
@@ -68,12 +77,65 @@
     }
   }
 
+  @keyframes reveal-up {
+    from {
+      clip-path: inset(100% 0 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+
+  @keyframes media-zoom {
+    from {
+      transform: scale(1.35);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+
   @keyframes cart-pop {
     0% {
       transform: scale(1);
     }
     40% {
       transform: scale(1.12);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  @keyframes drawer-enter {
+    from {
+      opacity: 0;
+      transform: translateX(0.75rem);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes tick {
+    0% {
+      transform: scale(1);
+    }
+    40% {
+      transform: scale(1.18);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  @keyframes soft-pop {
+    0% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.04);
     }
     100% {
       transform: scale(1);
@@ -186,7 +248,32 @@ select:is(:-webkit-autofill, :autofill):focus {
   }
 }
 
-/* Scroll-driven reveal. Unsupported browsers keep the section visible. */
+/* Draws in from the left on card hover and exits to the right. Only the size transitions,
+   so swapping the anchor on hover flips the direction. `clone` keeps wrapped titles underlined. */
+@utility card-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 100% 100%;
+  background-size: 0 1px;
+  box-decoration-break: clone;
+  padding-bottom: 2px;
+  transition: background-size 0.6s var(--ease-media);
+
+  @media (hover: hover) {
+    :where(.group):hover & {
+      background-position: 0 100%;
+      background-size: 100% 1px;
+    }
+  }
+
+  :where(.group):focus-within & {
+    background-position: 0 100%;
+    background-size: 100% 1px;
+  }
+}
+
+/* Scroll-driven text/block fade-up. Unsupported browsers keep content visible.
+   An `overflow: hidden` ancestor becomes the view() scroller and freezes progress; use `overflow-clip`. */
 @layer base {
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
@@ -201,6 +288,64 @@ select:is(:-webkit-autofill, :autofill):focus {
       }
     }
   }
+}
+
+/*
+  Antikode-style media reveal: clip wipe + nested image zoom.
+  Toggle with .is-revealed (IntersectionObserver) or .reveal-media--eager on load.
+  Position and overflow are set as utilities in RevealMedia so callers can override them.
+*/
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-media:not(.is-revealed):not(.reveal-media--eager) {
+    opacity: 0;
+  }
+
+  .reveal-media.is-revealed,
+  .reveal-media.reveal-media--eager {
+    opacity: 1;
+    animation: reveal-up 1s var(--ease-reveal) both;
+  }
+
+  .reveal-media.is-revealed .reveal-media__zoom,
+  .reveal-media.reveal-media--eager .reveal-media__zoom {
+    animation: media-zoom 1.5s var(--ease-reveal) 0.15s both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-media {
+    opacity: 1;
+  }
+}
+
+/* Staggered fade-up while a group is in view (Antikode footer). */
+@keyframes group-rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-group:not(.is-visible) .reveal-item {
+    opacity: 0;
+    transform: translateY(1.75rem);
+  }
+
+  .reveal-group.is-visible .reveal-item {
+    animation: group-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+/* Tailwind v4 `scale-*` sets the `scale` property, not `transform`, so both are transitioned. */
+@utility hover-media-zoom {
+  transition-property: transform, scale;
+  transition-duration: 1.2s;
+  transition-timing-function: var(--ease-media);
 }
 
 @media (prefers-reduced-motion: reduce) {

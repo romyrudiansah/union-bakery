@@ -1,6 +1,7 @@
 import Image from "next/image"
 
 import { PageHeading } from "@/components/catalog/page-heading"
+import { RevealMedia } from "@/components/common/reveal-media"
 import { HOME_CONTENT } from "@/lib/home-content"
 
 export function GroupOrderSection() {
@@ -33,15 +34,16 @@ export function GroupOrderSection() {
           <span className="sr-only"> about group orders on WhatsApp (opens in a new tab)</span>
         </a>
       </div>
-      <div className="reveal-on-scroll relative aspect-[668/534] w-full overflow-hidden">
+      <RevealMedia className="relative aspect-[668/534] w-full">
         <Image
           src={image.src}
           alt={image.alt}
           fill
           sizes="(min-width: 1280px) 668px, (min-width: 1024px) 50vw, 100vw"
-          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
+          data-reveal-img
+          className="object-cover hover-media-zoom group-hover:scale-[1.04] motion-reduce:transition-none"
         />
-      </div>
+      </RevealMedia>
     </section>
   )
 }

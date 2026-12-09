@@ -37,7 +37,11 @@ export function QuantityStepper({
       >
         <MinusIcon className="size-3.5" aria-hidden="true" />
       </button>
-      <output aria-live="polite" className="min-w-4 text-center font-display text-base leading-5">
+      <output
+        key={value}
+        aria-live="polite"
+        className="inline-block min-w-4 text-center font-display text-base leading-5 motion-safe:animate-tick"
+      >
         {value}
       </output>
       <button

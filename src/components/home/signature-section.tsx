@@ -7,6 +7,8 @@ import { StatusMessage } from "@/components/common/status-message"
 import { getProducts } from "@/lib/api/products"
 import type { Product } from "@/lib/catalog"
 import { HOME_CONTENT } from "@/lib/home-content"
+import { staggerDelay } from "@/lib/motion"
+import { cn } from "@/lib/utils"
 
 const { title, cta, productCount } = HOME_CONTENT.signature
 
@@ -49,11 +51,16 @@ async function SignatureProducts() {
 
   return (
     <ul className={listClassName}>
-      {products.map((product) => (
-        <li key={product.id} className={itemClassName}>
+      {products.map((product, index) => (
+        <li
+          key={product.id}
+          className={cn(itemClassName, "motion-safe:animate-rise")}
+          style={{ animationDelay: staggerDelay(index) }}
+        >
           <ProductCard
             product={product}
             sizes="(min-width: 1280px) 25vw, (min-width: 768px) 31vw, 80vw"
+            revealDelay={staggerDelay(index)}
           />
         </li>
       ))}

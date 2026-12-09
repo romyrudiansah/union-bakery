@@ -45,8 +45,10 @@ export function SiteHeader({ cartSlot, accountSlot }: SiteHeaderProps) {
         "z-40 w-full",
         isOverlay
           ? cn(
-              "fixed inset-x-0 top-0 transition-colors duration-300",
-              scrolled ? "bg-army" : "bg-transparent",
+              "fixed inset-x-0 top-0 transition-[background-color,backdrop-filter] duration-300",
+              scrolled
+                ? "bg-army/95 shadow-[0_1px_0_rgb(0_0_0/0.08)] backdrop-blur-sm supports-backdrop-filter:bg-army/90"
+                : "bg-transparent",
             )
           : "sticky top-0 bg-army",
       )}

@@ -22,7 +22,11 @@ export function ProductGrid({ products, className, preloadCount = 0 }: ProductGr
           className="motion-safe:animate-rise"
           style={{ animationDelay: staggerDelay(index) }}
         >
-          <ProductCard product={product} preload={index < preloadCount} />
+          <ProductCard
+            product={product}
+            preload={index < preloadCount}
+            revealDelay={staggerDelay(index)}
+          />
         </li>
       ))}
     </ul>
